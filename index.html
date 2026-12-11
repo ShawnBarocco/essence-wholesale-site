@@ -206,7 +206,7 @@ footer{background:var(--black);color:var(--gold);text-align:center;font:500 10px
   .band{padding:14px 16px}.band .kick{font-size:9px;letter-spacing:2px}
   .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 }
-</style>
+.slide.on{animation:sfade .6s ease}@keyframes sfade{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}.slides{touch-action:pan-y}</style>
 </head>
 <body>
 <header id="hdr"><div class="wrap hrow">
@@ -363,7 +363,7 @@ function renderHome(){
   ${has('sets')?`<div class="promo"><b>${esc(t('promoT'))}</b><button class="cta" data-go="sets">${esc(t('promoC'))}</button></div>`:''}
   <section class="sec"><div class="sech"><h3>${esc(t('topBrands'))}</h3><button data-go="brands">${esc(t('allBrandsBtn'))} →</button></div><div class="bchips">${topB.map(b=>`<button class="bchip" data-go="brand:${esc(b)}">${esc(b)}</button>`).join('')}</div></section>
   <main></main></div>`;
-  slideI=0;showSlide(0);slideT=setInterval(()=>showSlide(slideI+1),6500);
+  slideI=0;showSlide(0);slideT=setInterval(()=>showSlide(slideI+1),5000);
 }
 function showSlide(n){const s=document.querySelectorAll('.slide');if(!s.length)return;slideI=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k===slideI));document.querySelectorAll('[data-slide]').forEach((b,k)=>b.setAttribute('aria-current',k===slideI))}
 function renderBrands(){
@@ -421,7 +421,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-go],[data-slide],[data-add],[data-inc],[data-dec],[data-open],[data-close],[data-mclose],[data-rm],[data-cinc],[data-cdec]');if(!el)return;
   const d=el.dataset;
   if(d.go){$('#hq').value='';$('#modal').classList.remove('open');go(d.go)}
-  else if(d.slide){showSlide(+d.slide);clearInterval(slideT)}
+  else if(d.slide){showSlide(+d.slide);clearInterval(slideT);slideT=setInterval(()=>showSlide(slideI+1),6500)}
   else if(d.inc||d.dec){const inp=el.parentElement.querySelector('input');inp.value=Math.max(1,(parseInt(inp.value)||1)+(d.inc?1:-1))}
   else if(d.add){const n=Math.max(1,parseInt(el.parentElement.querySelector('input').value)||1);cart[d.add]=n;save();RATES=null;renderCart();setIC(d.add,n);el.textContent='✓';setTimeout(()=>el.textContent=t('add'),900)}
   else if(d.open)openItem(BY[d.open]);
@@ -537,6 +537,9 @@ function showDone(kind,j){
   window.scrollTo(0,0);
 }
 load();
+
+(function(){let x0=null,y0=null;document.addEventListener('touchstart',e=>{const s=e.target.closest('.slides');if(!s)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){showSlide(slideI+(dx<0?1:-1));clearInterval(slideT);slideT=setInterval(()=>showSlide(slideI+1),6500)}},{passive:true})})();
 </script>
 </body>
 </html>
