@@ -166,13 +166,53 @@ textarea.in{min-height:60px;resize:vertical}
 footer{background:var(--black);color:var(--gold);text-align:center;font:500 10px Montserrat;letter-spacing:1.6px;padding:14px max(16px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom));margin-top:40px}
 @media (max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.slide{grid-template-columns:1fr}.slide .sp{min-height:200px;order:-1}.slide h2{font-size:34px}.slide .st{padding:20px 22px 40px}.dots{left:22px}}
 @media (max-width:640px){.hrow{flex-wrap:wrap}.hsearch{order:3;flex:1 1 100%}.script{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mbox{grid-template-columns:1fr}.mbox .mimg{min-height:220px}.band h1{font-size:28px}.add{flex-wrap:wrap}.card .qty,.mtxt .qty{flex:1}.card .qty input,.mtxt .qty input{flex:1;width:auto}.btn{flex:1 1 100%}.count{width:100%;margin-left:0}.row{grid-auto-columns:minmax(160px,46%)}.three{grid-template-columns:1fr 1fr}.three>*:first-child{grid-column:1/-1}}
+
+.sbtn{display:none;background:none;border:1px solid #3a352c;color:var(--gold);border-radius:999px;width:36px;height:36px;place-items:center;cursor:pointer;padding:0}
+@media (max-width:640px){
+  .hrow{flex-wrap:nowrap;gap:8px;padding-block:8px}
+  .logo{gap:7px;min-width:0;flex:1 1 auto}
+  .mono{width:28px;height:28px;font-size:11px}
+  .script{font-size:21px;overflow:hidden;text-overflow:ellipsis}
+  .acct{display:none!important}
+  .sbtn{display:grid}
+  .hright{gap:6px}
+  .cartbtn{padding:6px 11px;font-size:12.5px}
+  .lang{font-size:10.5px;padding:2px}
+  .hsearch{display:none;position:absolute;left:0;right:0;top:100%;background:var(--black);padding:0 max(12px,env(safe-area-inset-left)) 10px;border-bottom:1px solid #2a261f;z-index:2}
+  header.searching .hsearch{display:block}
+  .hsearch svg{left:calc(max(12px,env(safe-area-inset-left)) + 13px);top:calc(50% - 5px)}
+  #hdr{position:sticky}
+  .hrow{position:relative}
+  .mi{padding:10px 10px;font-size:10px;letter-spacing:1.2px}
+  .tools{position:static;margin-top:8px}
+  .trow{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-block:8px}
+  .trow .chips{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .trow .chips::-webkit-scrollbar{display:none}
+  .trow select{width:100%;font-size:12px;padding:7px 10px}
+  .trow select:only-of-type{grid-column:1/-1}
+  .chip{white-space:nowrap;padding:5px 11px;font-size:12px}
+  .band{margin-top:10px;padding:16px 18px}
+  .band h1{font-size:24px}
+  .band p{font-size:12px}
+  .grid{gap:8px;margin-top:10px}
+  .ph{aspect-ratio:1/1}
+  .info{padding:8px 9px 10px}
+  .name{font-size:15px}
+  .brand{font-size:8.5px;letter-spacing:1.5px}
+  .price b{font-size:18px}
+  .price s{font-size:11px}
+  .badge{font-size:8px;padding:2px 5px}
+  .card .qty{display:flex;width:100%}.card .qty button{flex:0 0 30px}.card .qty input{min-width:0;width:100%}
+  .band{padding:14px 16px}.band .kick{font-size:9px;letter-spacing:2px}
+  .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+}
 </style>
 </head>
 <body>
 <header id="hdr"><div class="wrap hrow">
   <a class="logo" data-go="home"><span class="mono">EFL</span><span class="script">Essence for Less</span></a>
   <div class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" autocomplete="off"></div>
-  <div class="hright"><div class="acct" id="acct" hidden data-go="account" style="cursor:pointer" title="My account"><span id="acctL">Account</span><b id="acctN"></b></div><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
+  <div class="hright"><button class="sbtn" id="sbtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><div class="acct" id="acct" hidden data-go="account" style="cursor:pointer" title="My account"><span id="acctL">Account</span><b id="acctN"></b></div><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
 </div>
 <nav class="menu" id="menu" hidden><div class="wrap mrow" id="mrow"></div></nav></header>
 <div id="app"><div class="center">Loading…</div></div>
@@ -250,6 +290,7 @@ async function load(){
   catch(e){$('#app').innerHTML='<div class="center">'+esc(t('bad'))+'</div>'}
 }
 window.addEventListener('resize',setHH);
+$('#sbtn').onclick=()=>{const h=$('#hdr');h.classList.toggle('searching');if(h.classList.contains('searching'))$('#hq').focus()};
 function showLogin(j){
   CUSTOMER=j.customer||'';
   if(!j.phone_hint){$('#app').innerHTML='<div class="done"><span class="mono" style="margin:0 auto">EFL</span><p>'+esc(t('noPhone'))+'</p></div>';return}
