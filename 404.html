@@ -8,40 +8,92 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FBF8F2;--ink:#1C1A17;--mute:#76716A;--line:#E4DED3;--gold:#C9A55A;--lgold:#E3CB8F;--dgold:#8A6D2F;--black:#0B0B0B;--card:#fff}
+:root{--bg:#FBF8F2;--ink:#1C1A17;--mute:#76716A;--line:#E4DED3;--gold:#C9A55A;--lgold:#E3CB8F;--dgold:#8A6D2F;--black:#0B0B0B;--card:#fff;--cream:#F3ECDD}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.45 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:20;background:var(--black);color:var(--gold);border-bottom:1.5px solid var(--gold);padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right))}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--lgold)}
-.mono{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:600 13px 'Cormorant Garamond',serif;letter-spacing:1px;color:var(--gold);box-shadow:inset 0 0 0 3px var(--black),inset 0 0 0 3.5px var(--dgold)}
-.script{font:28px 'Great Vibes',cursive;line-height:1}
-.tag{font:600 9.5px Montserrat;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{position:sticky;top:0;z-index:20;background:var(--black);color:var(--gold)}
+.hrow{display:flex;align-items:center;gap:14px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--lgold);flex:0 0 auto;cursor:pointer}
+.mono{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:600 13px 'Cormorant Garamond',serif;letter-spacing:1px;color:var(--gold);box-shadow:inset 0 0 0 3px var(--black),inset 0 0 0 3.5px var(--dgold);flex:0 0 auto}
+.script{font:28px 'Great Vibes',cursive;line-height:1;white-space:nowrap}
+.hsearch{flex:1;min-width:0;position:relative}
+.hsearch input{width:100%;border:1px solid #3a352c;background:#17150f;color:#f3ead5;border-radius:999px;padding:10px 16px 10px 38px}
+.hsearch input::placeholder{color:#9c917c}
+.hsearch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--gold)}
+.hright{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .cartbtn{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;letter-spacing:.5px;white-space:nowrap}
 .cartbtn b{background:var(--gold);color:var(--black);border-radius:999px;padding:1px 7px;margin-left:6px;font-size:12px}
-.hero{max-width:1240px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left)) 6px max(16px,env(safe-area-inset-right))}
-.hero h1{font:600 30px/1.1 'Cormorant Garamond',serif;margin:0 0 4px;letter-spacing:.5px}
-.hero p{margin:0;color:var(--mute)}
-.tools{position:sticky;top:57px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
-.trow{max-width:1240px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.search{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px}
+.lang{background:none;border:0;color:var(--gold);cursor:pointer;font:600 11px Montserrat;letter-spacing:1px;padding:4px}
+nav.menu{border-top:1px solid #2a261f;border-bottom:1.5px solid var(--gold);background:var(--black)}
+.mrow{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:0}
+.mrow::-webkit-scrollbar{display:none}
+.mi{background:none;border:0;color:#d9cdb2;font:600 11px Montserrat;letter-spacing:1.6px;text-transform:uppercase;padding:12px 13px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.mi:hover{color:var(--lgold)}
+.mi[aria-current=true]{color:var(--gold);border-bottom-color:var(--gold)}
+.mi.hot{color:#f0c96b}
+/* banners */
+.slides{position:relative;overflow:hidden;border-radius:14px;margin-top:16px;background:var(--black)}
+.slide{display:none;grid-template-columns:1.1fr 1fr;min-height:300px;color:#f3ead5;background:radial-gradient(120% 140% at 85% 30%,#3b2f17 0%,#141209 55%,#0b0b0b 100%)}
+.slide.on{display:grid}
+.slide .st{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.kick{font:600 10.5px Montserrat;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.slide h2{font:600 44px/1.02 'Cormorant Garamond',serif;margin:0;color:#fff;text-wrap:balance}
+.slide h2 i{color:var(--lgold);font-style:italic}
+.slide p{margin:0;color:#cfc4ac;max-width:440px}
+.cta{align-self:flex-start;margin-top:6px;border:0;border-radius:999px;background:var(--gold);color:var(--black);font-weight:600;letter-spacing:1px;padding:11px 22px;cursor:pointer;text-transform:uppercase;font-size:11.5px}
+.slide .sp{position:relative;min-height:240px}
+.slide .sp img{position:absolute;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.slide .sp img:nth-child(1){height:78%;left:30%;top:11%;z-index:3}
+.slide .sp img:nth-child(2){height:60%;left:6%;top:26%;z-index:2;opacity:.92}
+.slide .sp img:nth-child(3){height:60%;left:58%;top:24%;z-index:2;opacity:.92}
+.dots{position:absolute;left:34px;bottom:14px;display:flex;gap:7px;z-index:5}
+.dots button{width:22px;height:3px;border:0;background:#5c533f;cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--gold)}
+.strip{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:14px 0 4px;color:var(--dgold);font:600 10px Montserrat;letter-spacing:2px;text-transform:uppercase}
+.sec{margin-top:30px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sech h3{font:600 26px 'Cormorant Garamond',serif;margin:0}
+.sech button{background:none;border:0;color:var(--dgold);font:600 11px Montserrat;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1/1;cursor:pointer;border:0;padding:0;background:var(--cream);display:block;text-align:left}
+.tile img{position:absolute;inset:8% 10% 24%;width:80%;height:68%;object-fit:contain}
+.tile .tl{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(11,11,11,.88) 45%);color:#fff}
+.tile .tl b{display:block;font:600 22px 'Cormorant Garamond',serif}
+.tile .tl span{font:600 9.5px Montserrat;letter-spacing:2px;color:var(--lgold);text-transform:uppercase}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.bchips{display:flex;flex-wrap:wrap;gap:8px}
+.bchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:600 11px Montserrat;letter-spacing:1px;text-transform:uppercase}
+.bchip:hover{border-color:var(--gold)}
+.promo{margin-top:30px;border-radius:14px;background:linear-gradient(100deg,var(--gold),#e8d39e 60%,var(--gold));color:var(--black);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.promo b{font:600 26px 'Cormorant Garamond',serif}
+.promo .cta{background:var(--black);color:var(--gold)}
+/* list view */
+.band{margin-top:16px;border-radius:14px;padding:26px 28px;color:#f3ead5;background:radial-gradient(120% 160% at 90% 20%,#3b2f17,#0b0b0b 70%);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.band h1{font:600 36px/1.05 'Cormorant Garamond',serif;margin:2px 0 0;color:#fff}
+.band p{margin:4px 0 0;color:#cfc4ac}
+.tools{position:sticky;top:var(--hh,102px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line);margin-top:10px}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:12.5px}
 .chip[aria-pressed=true]{background:var(--black);color:var(--gold);border-color:var(--black)}
 select{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;max-width:100%}
 .count{color:var(--mute);font-size:12.5px;margin-left:auto}
-main{max-width:1240px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left)) 120px max(16px,env(safe-area-inset-right))}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+main{padding-bottom:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .ph{aspect-ratio:4/5;background:#fff;display:grid;place-items:center;cursor:pointer;position:relative}
 .ph img{max-width:86%;max-height:88%;object-fit:contain}
 .ph .none{font:600 10px Montserrat;letter-spacing:2px;color:var(--mute)}
-.badge{position:absolute;top:8px;left:8px;background:var(--black);color:var(--gold);font:600 9px Montserrat;letter-spacing:1.5px;padding:3px 7px;border-radius:3px;text-transform:uppercase}
+.badges{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.badge{background:var(--black);color:var(--gold);font:600 9px Montserrat;letter-spacing:1.5px;padding:3px 7px;border-radius:3px;text-transform:uppercase}
+.badge.g{background:var(--gold);color:var(--black)}
+.badge.r{background:#8e2a1f;color:#fff}
 .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
 .brand{font:600 9.5px Montserrat;letter-spacing:2px;color:var(--dgold);text-transform:uppercase}
 .name{font:600 17px/1.15 'Cormorant Garamond',serif;cursor:pointer}
 .meta{color:var(--mute);font-size:11.5px}
-.price{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:4px;flex-wrap:wrap}
 .price b{font:600 20px 'Cormorant Garamond',serif}
 .price s{color:var(--mute);font-size:12px;text-decoration:none}
 .add{display:flex;gap:6px;margin-top:8px}
@@ -51,29 +103,45 @@ main{max-width:1240px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-le
 .qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .btn{flex:1;border:0;border-radius:999px;background:var(--black);color:var(--gold);font-weight:600;letter-spacing:.5px;padding:8px 10px;cursor:pointer}
 .btn.gold{background:var(--gold);color:var(--black)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
 .incart{font-size:11.5px;color:var(--dgold);font-weight:600}
 .more{display:block;margin:22px auto 0;padding:10px 22px;border:1px solid var(--ink);background:none;border-radius:999px;cursor:pointer}
+.az{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:16px}
+.az button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;cursor:pointer;font:600 12px Montserrat;letter-spacing:.5px}
+.az button span{color:var(--mute);font-weight:500}
+.az h4{grid-column:1/-1;margin:14px 0 0;font:600 22px 'Cormorant Garamond',serif;color:var(--dgold)}
 .drawer{position:fixed;inset:0;z-index:50;display:none}
 .drawer.open{display:block}
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
 .phead{background:var(--black);color:var(--gold);padding:16px max(16px,env(safe-area-inset-right)) 14px 18px;display:flex;justify-content:space-between;align-items:center}
 .phead h2{margin:0;font:600 22px 'Cormorant Garamond',serif;color:var(--lgold)}
 .x{background:none;border:0;color:var(--gold);font-size:26px;cursor:pointer;line-height:1}
 .pbody{flex:1;overflow:auto;padding:14px 18px}
-.line{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.line img{width:52px;height:60px;object-fit:contain;background:#fff;border-radius:4px}
-.line .n{font:600 15px/1.15 'Cormorant Garamond',serif}
-.line .s{font-size:11.5px;color:var(--mute)}
+.cline{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cline img{width:52px;height:60px;object-fit:contain;background:#fff;border-radius:4px}
+.cline .n{font:600 15px/1.15 'Cormorant Garamond',serif}
+.cline .s{font-size:11.5px;color:var(--mute)}
 .rm{background:none;border:0;color:var(--mute);font-size:11.5px;cursor:pointer;text-decoration:underline;padding:0}
 .pfoot{border-top:1px solid var(--line);padding:14px 18px max(16px,env(safe-area-inset-bottom));background:#fff}
 .tot{display:flex;justify-content:space-between;font:600 20px 'Cormorant Garamond',serif}
+.sub2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
 .small{font-size:11.5px;color:var(--mute)}
+.step{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.step h4{margin:0 0 4px;font:600 10.5px Montserrat;letter-spacing:2px;text-transform:uppercase;color:var(--dgold)}
 label{display:block;font:600 10px Montserrat;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:10px 0 4px}
 .in{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px}
-textarea.in{min-height:64px;resize:vertical}
+textarea.in{min-height:60px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two>*{min-width:0}
+.three{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:8px}.three>*{min-width:0}
+.opt{text-transform:none;letter-spacing:0;font:400 13px/1.35 Montserrat,Arial,sans-serif;color:var(--ink);display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;margin-top:6px;cursor:pointer}
+.opt input{accent-color:var(--black);margin:0}
+.opt .ol{flex:1;min-width:0}.opt .ol b{display:block;font-weight:600;font-size:13px}.opt .ol span{font-size:11.5px;color:var(--mute)}
+.opt .oa{font:600 16px 'Cormorant Garamond',serif;white-space:nowrap}
+.opt:has(input:checked){border-color:var(--black);box-shadow:0 0 0 1px var(--black)}
 .err{color:#9b1c1c;font-size:12.5px;margin-top:8px}
+.terms{display:inline-block;margin-top:6px;font:600 10px Montserrat;letter-spacing:1.5px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--cream);color:var(--dgold)}
 .modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px}
 .modal.open{display:grid}
 .mbox{position:relative;background:var(--bg);border-radius:12px;max-width:820px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
@@ -81,22 +149,24 @@ textarea.in{min-height:64px;resize:vertical}
 .mbox .mimg img{max-width:100%;max-height:60vh;object-fit:contain}
 .mbox .mtxt{padding:22px;min-width:0}
 .mbox h3{font:600 26px/1.1 'Cormorant Garamond',serif;margin:4px 0 6px}
-.notes div{font-size:12.5px;margin:3px 0}.notes b{display:inline-block;width:52px;font:600 9.5px Montserrat;letter-spacing:1.5px;color:var(--dgold)}
+.notes div{font-size:12.5px;margin:3px 0}.notes b{display:inline-block;width:62px;font:600 9.5px Montserrat;letter-spacing:1.5px;color:var(--dgold)}
 .mclose{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink)}
 .center{text-align:center;padding:60px 10px;color:var(--mute)}
 .done{max-width:560px;margin:50px auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 22px}
 .done h2{font:600 28px 'Cormorant Garamond',serif;margin:6px 0}
-footer{background:var(--black);color:var(--gold);text-align:center;font:500 10px Montserrat;letter-spacing:1.6px;padding:14px max(16px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom));position:fixed;left:0;right:0;bottom:0;z-index:10}
-.lang{background:none;border:0;color:var(--gold);cursor:pointer;font:600 11px Montserrat;letter-spacing:1px;padding:4px}
-@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.script{font-size:23px}.tag{display:none}.mbox{grid-template-columns:1fr}.mbox .mimg{min-height:220px}.hero h1{font-size:25px}.tools{top:55px}.add{flex-wrap:wrap}.card .qty,.mtxt .qty{flex:1}.card .qty input,.mtxt .qty input{flex:1;width:auto}.btn{flex:1 1 100%}.count{width:100%;margin-left:0}}
+footer{background:var(--black);color:var(--gold);text-align:center;font:500 10px Montserrat;letter-spacing:1.6px;padding:14px max(16px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom));margin-top:40px}
+@media (max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.slide{grid-template-columns:1fr}.slide .sp{min-height:200px;order:-1}.slide h2{font-size:34px}.slide .st{padding:20px 22px 40px}.dots{left:22px}}
+@media (max-width:640px){.hrow{flex-wrap:wrap}.hsearch{order:3;flex:1 1 100%}.script{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mbox{grid-template-columns:1fr}.mbox .mimg{min-height:220px}.band h1{font-size:28px}.add{flex-wrap:wrap}.card .qty,.mtxt .qty{flex:1}.card .qty input,.mtxt .qty input{flex:1;width:auto}.btn{flex:1 1 100%}.count{width:100%;margin-left:0}.row{grid-auto-columns:minmax(160px,46%)}.three{grid-template-columns:1fr 1fr}.three>*:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header><div class="hrow">
-  <a class="logo" href="#" onclick="return false"><span class="mono">EFL</span><span class="script">Essence for Less</span></a>
-  <div style="display:flex;align-items:center;gap:10px"><span class="tag" id="tWholesale">Wholesale</span><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
-</div></header>
-<div id="app"><div class="center" id="loading">Loading…</div></div>
+<header id="hdr"><div class="wrap hrow">
+  <a class="logo" data-go="home"><span class="mono">EFL</span><span class="script">Essence for Less</span></a>
+  <div class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" autocomplete="off"></div>
+  <div class="hright"><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
+</div>
+<nav class="menu" id="menu" hidden><div class="wrap mrow" id="mrow"></div></nav></header>
+<div id="app"><div class="center">Loading…</div></div>
 <footer id="foot">ESSENCEFORLESS.COM · 100% AUTHENTIC · SHIPS FROM LOS ANGELES</footer>
 
 <div class="drawer" id="drawer"><div class="scrim" data-close></div><div class="panel">
@@ -105,38 +175,72 @@ footer{background:var(--black);color:var(--gold);text-align:center;font:500 10px
   <div class="pfoot" id="cartFoot"></div>
 </div></div>
 <div class="modal" id="modal"><div class="scrim" data-mclose style="position:fixed"></div><div class="mbox" id="mbox"></div></div>
+<form id="payf" method="post" style="display:none"><input type="hidden" name="token" id="payt"></form>
 
 <script>
 const API='https://orvurxgjmsxgtbxdzllo.supabase.co/functions/v1/essence-wholesale';
 const T=(new URLSearchParams(location.search).get('t')||'').trim();
-const L={en:{wholesale:'Wholesale',cart:'Cart',yourOrder:'Your order',title:'Wholesale fragrance catalog',sub:'Designer perfumes at wholesale prices. Choose any quantity, add to your order and send it to us.',search:'Search brand, perfume or UPC',all:'All',men:'Men',women:'Women',unisex:'Unisex',fr:'Fragrances',sets:'Gift sets',minis:'Minis',testers:'Testers',allBrands:'All brands',sortBrand:'Sort: brand',sortLow:'Price: low to high',sortHigh:'Price: high to low',items:'perfumes',add:'Add',added:'In order:',retail:'Retail',more:'Show more',empty:'Your order is empty. Add perfumes from the catalog.',subtotal:'Subtotal',shipNote:'Shipping is calculated after your order, based on the destination. We confirm availability and send you a final confirmation with a secure card payment link.',name:'Your name',phone:'Phone / WhatsApp',email:'Email',shipto:'Ship to (address)',notes:'Notes',send:'Send my order',sending:'Sending…',remove:'Remove',thanks:'Thank you, your order was sent',orderNo:'Order number',doneNote:'We will confirm availability and shipping, then send you the final confirmation with a secure card payment link.',again:'Back to the catalog',bad:'This link is not valid or has expired. Please contact us for a new link.',need:'Please add your name and phone.',noImg:'IMAGE COMING SOON',notesT:'Notes',top:'TOP',heart:'HEART',base:'BASE',setC:'Includes',upc:'UPC',loginT:'Verify it\'s you',loginS:'For your security we send a 6-digit code by WhatsApp to the phone on your account',sendCode:'Send code by WhatsApp',codeSent:'Code sent to',enterCode:'Enter the 6-digit code',verify:'Verify',resend:'Send a new code',noPhone:'This link has no phone on file yet. Please contact your sales rep.',each:'each',lines:'lines',units:'units'},
-es:{wholesale:'Mayoreo',cart:'Carrito',yourOrder:'Su pedido',title:'Catálogo de perfumes al mayoreo',sub:'Perfumes de diseñador a precio de mayoreo. Elija cualquier cantidad, agréguelos a su pedido y envíenoslo.',search:'Buscar marca, perfume o UPC',all:'Todos',men:'Hombre',women:'Mujer',unisex:'Unisex',fr:'Perfumes',sets:'Sets de regalo',minis:'Minis',testers:'Testers',allBrands:'Todas las marcas',sortBrand:'Orden: marca',sortLow:'Precio: menor a mayor',sortHigh:'Precio: mayor a menor',items:'perfumes',add:'Agregar',added:'En pedido:',retail:'Precio público',more:'Ver más',empty:'Su pedido está vacío. Agregue perfumes del catálogo.',subtotal:'Subtotal',shipNote:'El envío se calcula después del pedido, según el destino. Confirmamos disponibilidad y le enviamos la confirmación final con un enlace seguro de pago con tarjeta.',name:'Su nombre',phone:'Teléfono / WhatsApp',email:'Correo',shipto:'Enviar a (dirección)',notes:'Notas',send:'Enviar mi pedido',sending:'Enviando…',remove:'Quitar',thanks:'Gracias, su pedido fue enviado',orderNo:'Número de pedido',doneNote:'Confirmaremos disponibilidad y envío, y le mandaremos la confirmación final con un enlace seguro de pago con tarjeta.',again:'Volver al catálogo',bad:'Este enlace no es válido o ya venció. Contáctenos para un enlace nuevo.',need:'Por favor escriba su nombre y teléfono.',noImg:'FOTO PRÓXIMAMENTE',notesT:'Notas',top:'SALIDA',heart:'CORAZÓN',base:'FONDO',setC:'Incluye',upc:'UPC',loginT:'Verifique su identidad',loginS:'Por su seguridad le enviamos un código de 6 dígitos por WhatsApp al teléfono de su cuenta',sendCode:'Enviar código por WhatsApp',codeSent:'Código enviado a',enterCode:'Escriba el código de 6 dígitos',verify:'Verificar',resend:'Enviar un código nuevo',noPhone:'Este enlace aún no tiene teléfono registrado. Contacte a su vendedor.',each:'c/u',lines:'líneas',units:'piezas'}};
+const L={en:{cart:'Cart',yourOrder:'Your order',search:'Search perfume, brand, UPC or SKU',home:'Home',all:'All perfumes',men:'Men',women:'Women',unisex:'Unisex',kids:'Kids',best:'Best sellers',nw:'New arrivals',sp:'Specials',sets:'Gift sets',testers:'Testers',minis:'Minis',brands:'Brands',fr:'Fragrances',allT:'All',allBrands:'All brands',sortBrand:'Sort: brand',sortLow:'Price: low to high',sortHigh:'Price: high to low',sortName:'Name A–Z',items:'perfumes',add:'Add',added:'In order:',retail:'Retail',more:'Show more',viewAll:'View all',
+empty:'Your order is empty. Add perfumes from the catalog.',subtotal:'Subtotal',shipping:'Shipping',total:'Total',name:'Contact name',phone:'Phone / WhatsApp',email:'Email',notes:'Notes',remove:'Remove',
+s1:'1 · Ship to',s2:'2 · Shipping method',s3:'3 · Payment',company:'Company / name',addr:'Address',addr2:'Apt, suite (optional)',city:'City',state:'State',zip:'ZIP',country:'Country',getRates:'Get shipping prices',ratesLoading:'Getting live UPS prices…',days:'business days',day:'business day',pickup:'Pick up in Los Angeles',pickupS:'We will tell you when it is ready',ownAcct:'Ship on my own UPS / FedEx account',ownAcctS:'Enter your account number',acctNo:'Account number',quote:'Freight / forwarder: quote me',quoteS:'We calculate it and send it to you',chooseShip:'Please choose a shipping method.',
+prepaidNote:'Your account is prepaid: pay by card now and we ship as soon as your order is ready.',termsNote:'Your account has payment terms. Place the order and we invoice you per your terms.',termsLbl:'Terms on file',payNow:'Check out & pay now',place:'Place order',sending:'Sending…',opening:'Opening secure payment…',need:'Please add the contact name and phone.',needAddr:'Please complete the ship-to address.',
+thanks:'Thank you, your order was sent',orderNo:'Order number',doneNote:'We will confirm availability and send you the final confirmation.',paidT:'Payment received, thank you',paidS:'Your payment went through. We are preparing your order and will send tracking when it ships.',cancelT:'Payment not completed',cancelS:'Your order was saved, but the card payment was not completed. Contact us or try again from the confirmation we send you.',again:'Back to the catalog',
+bad:'This link is not valid or has expired. Please contact us for a new link.',noImg:'IMAGE COMING SOON',top:'TOP',heart:'HEART',base:'BASE',setC:'Includes',upc:'UPC',sku:'SKU',each:'each',lines:'lines',units:'units',
+loginT:'Verify it\'s you',loginS:'For your security we send a 6-digit code by WhatsApp to the phone on your account',sendCode:'Send code by WhatsApp',codeSent:'Code sent to',enterCode:'Enter the 6-digit code',verify:'Verify',resend:'Send a new code',noPhone:'This link has no phone on file yet. Please contact your sales rep.',
+b1k:'Wholesale collection',b1h:'Designer fragrance, <i>wholesale</i> prices',b1p:'More than 1,100 authentic perfumes from the brands your customers ask for. Any quantity, no minimums.',b1c:'Shop best sellers',
+b2k:'For him',b2h:'The men\'s <i>edit</i>',b2p:'Fresh, woody and bold: the scents that sell every day.',b2c:'Shop men',
+b3k:'For her',b3h:'The women\'s <i>edit</i>',b3p:'Florals, gourmands and icons, ready for your shelves.',b3c:'Shop women',
+strip:['100% authentic','No minimum order','Ships from Los Angeles','UPS to US & Mexico'],shopBy:'Shop by category',topBrands:'Top brands',allBrandsBtn:'All brands',promoT:'Gift sets for every season',promoC:'Shop gift sets',noRes:'No perfumes found. Try another word, brand or UPC.',resFor:'Results for',sel:'Select'},
+es:{cart:'Carrito',yourOrder:'Su pedido',search:'Buscar perfume, marca, UPC o SKU',home:'Inicio',all:'Todos',men:'Hombre',women:'Mujer',unisex:'Unisex',kids:'Niños',best:'Más vendidos',nw:'Novedades',sp:'Ofertas',sets:'Sets de regalo',testers:'Testers',minis:'Minis',brands:'Marcas',fr:'Perfumes',allT:'Todos',allBrands:'Todas las marcas',sortBrand:'Orden: marca',sortLow:'Precio: menor a mayor',sortHigh:'Precio: mayor a menor',sortName:'Nombre A–Z',items:'perfumes',add:'Agregar',added:'En pedido:',retail:'Precio público',more:'Ver más',viewAll:'Ver todo',
+empty:'Su pedido está vacío. Agregue perfumes del catálogo.',subtotal:'Subtotal',shipping:'Envío',total:'Total',name:'Nombre de contacto',phone:'Teléfono / WhatsApp',email:'Correo',notes:'Notas',remove:'Quitar',
+s1:'1 · Enviar a',s2:'2 · Método de envío',s3:'3 · Pago',company:'Empresa / nombre',addr:'Dirección',addr2:'Interior (opcional)',city:'Ciudad',state:'Estado',zip:'C.P.',country:'País',getRates:'Ver precios de envío',ratesLoading:'Consultando precios de UPS…',days:'días hábiles',day:'día hábil',pickup:'Recoger en Los Ángeles',pickupS:'Le avisamos cuando esté listo',ownAcct:'Enviar con mi cuenta UPS / FedEx',ownAcctS:'Escriba su número de cuenta',acctNo:'Número de cuenta',quote:'Carga / paquetería: cotizar',quoteS:'Lo calculamos y se lo enviamos',chooseShip:'Por favor elija un método de envío.',
+prepaidNote:'Su cuenta es de pago por adelantado: pague con tarjeta ahora y enviamos en cuanto su pedido esté listo.',termsNote:'Su cuenta tiene crédito. Haga el pedido y le facturamos según sus términos.',termsLbl:'Términos',payNow:'Pagar ahora',place:'Hacer pedido',sending:'Enviando…',opening:'Abriendo pago seguro…',need:'Por favor escriba el nombre y teléfono de contacto.',needAddr:'Por favor complete la dirección de envío.',
+thanks:'Gracias, su pedido fue enviado',orderNo:'Número de pedido',doneNote:'Confirmaremos disponibilidad y le enviaremos la confirmación final.',paidT:'Pago recibido, gracias',paidS:'Su pago fue aprobado. Estamos preparando su pedido y le enviaremos la guía cuando salga.',cancelT:'Pago no completado',cancelS:'Su pedido se guardó, pero el pago con tarjeta no se completó. Contáctenos o intente de nuevo desde la confirmación que le enviaremos.',again:'Volver al catálogo',
+bad:'Este enlace no es válido o ya venció. Contáctenos para un enlace nuevo.',noImg:'FOTO PRÓXIMAMENTE',top:'SALIDA',heart:'CORAZÓN',base:'FONDO',setC:'Incluye',upc:'UPC',sku:'SKU',each:'c/u',lines:'líneas',units:'piezas',
+loginT:'Verifique su identidad',loginS:'Por su seguridad le enviamos un código de 6 dígitos por WhatsApp al teléfono de su cuenta',sendCode:'Enviar código por WhatsApp',codeSent:'Código enviado a',enterCode:'Escriba el código de 6 dígitos',verify:'Verificar',resend:'Enviar un código nuevo',noPhone:'Este enlace aún no tiene teléfono registrado. Contacte a su vendedor.',
+b1k:'Colección mayoreo',b1h:'Perfumes de diseñador a precio de <i>mayoreo</i>',b1p:'Más de 1,100 perfumes originales de las marcas que piden sus clientes. Cualquier cantidad, sin mínimos.',b1c:'Ver más vendidos',
+b2k:'Para él',b2h:'Selección para <i>hombre</i>',b2p:'Frescos, amaderados e intensos: los que se venden todos los días.',b2c:'Ver hombre',
+b3k:'Para ella',b3h:'Selección para <i>mujer</i>',b3p:'Florales, gourmand e íconos, listos para su tienda.',b3c:'Ver mujer',
+strip:['100% originales','Sin pedido mínimo','Envío desde Los Ángeles','UPS a EE.UU. y México'],shopBy:'Comprar por categoría',topBrands:'Marcas principales',allBrandsBtn:'Todas las marcas',promoT:'Sets de regalo para cada temporada',promoC:'Ver sets',noRes:'No encontramos perfumes. Pruebe otra palabra, marca o UPC.',resFor:'Resultados para',sel:'Elegir'}};
 let lang=(()=>{try{return localStorage.getItem('efl_lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
-const t=k=>L[lang][k]||k;
-let ITEMS=[],BY={},CUSTOMER='',cart={},shown=60;
-const F={q:'',g:'all',ty:'all',brand:'',sort:'brand'};
+const t=k=>L[lang][k]??L.en[k]??k;
+let ITEMS=[],BY={},CUSTOMER='',PREPAID=true,SHIP0={},cart={},shown=60,VIEW='home',RATES=null,slideI=0,slideT=null;
+const F={ty:'all',brand:'',sort:'brand',q:''};
 const CK='efl_cart_'+T.slice(0,12);const SK='efl_ses_'+T.slice(0,12);
 let SES=(()=>{try{return localStorage.getItem(SK)||''}catch(e){return ''}})();
 try{cart=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem(CK,JSON.stringify(cart))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
-const img=(u,w=420,h=520)=>u?u+'?width='+w+'&height='+h+'&resize=contain&quality=72':'';
+const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const img=(u,w=420,h=520)=>u&&u.startsWith('data:')?u:u?u+'?width='+w+'&height='+h+'&resize=contain&quality=72':'';
 const typeOf=i=>/tester/i.test(i.n)||i.t==='tester'?'testers':(i.t==='set'||i.t==='mini_set'||/^set-/i.test(i.n)||/gift set/i.test(i.n))?'sets':(i.t==='mini')?'minis':'fr';
+const isKid=i=>/\b(kids?|children|niñ[oa]s?|girl|boy)\b/i.test((i.n||'')+' '+(i.g||''));
 const size=i=>[i.c,i.oz?(i.oz+' oz'+(i.ml?' / '+i.ml+' ml':'')):''].filter(Boolean).join(' · ');
+const post=async b=>{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json()};
+const setHH=()=>document.documentElement.style.setProperty('--hh',$('#hdr').offsetHeight+'px');
 
-function applyLang(){document.documentElement.lang=lang;$('#tWholesale').textContent=t('wholesale');$('#tCart').textContent=t('cart');$('#tYourOrder').textContent=t('yourOrder');$('#langBtn').textContent=lang==='en'?'ES':'EN'}
-$('#langBtn').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('efl_lang',lang)}catch(e){};applyLang();if(ITEMS.length)renderShell();renderCart()};
+const MENU=[['home','home'],['men','men'],['women','women'],['unisex','unisex'],['kids','kids'],['best','best'],['nw','nw'],['sp','sp'],['sets','sets'],['testers','testers'],['brands','brands'],['all','all']];
+const POOL={all:i=>true,men:i=>i.g==='Men',women:i=>i.g==='Women',unisex:i=>i.g==='Unisex',kids:isKid,best:i=>i.bs,nw:i=>i.nw,sp:i=>i.sp,sets:i=>i.ty==='sets',testers:i=>i.ty==='testers'};
+const has=k=>!POOL[k]||ITEMS.some(POOL[k]);
+
+function applyLang(){document.documentElement.lang=lang;$('#tCart').textContent=t('cart');$('#tYourOrder').textContent=t('yourOrder');$('#langBtn').textContent=lang==='en'?'ES':'EN';$('#hq').placeholder=t('search')}
+$('#langBtn').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('efl_lang',lang)}catch(e){};applyLang();if(ITEMS.length){renderMenu();render()}renderCart()};
 
 async function load(){
   applyLang();
   if(!/^[a-f0-9]{48}$/.test(T)){$('#app').innerHTML='<div class="center">'+esc(t('bad'))+'</div>';return}
-  try{const r=await fetch(API+'?t='+T+'&s='+encodeURIComponent(SES));const j=await r.json();if(j.need_login){if(j.lang&&!localStorage.getItem('efl_lang')){lang=j.lang;applyLang()}return showLogin(j)}if(!j.ok)throw new Error(j.error);ITEMS=j.items;CUSTOMER=j.customer||'';ITEMS.forEach(i=>{i.ty=typeOf(i);BY[i.id]=i});
-    for(const k of Object.keys(cart))if(!BY[k])delete cart[k];save();renderShell();renderCart()}
+  try{const r=await fetch(API+'?t='+T+'&s='+encodeURIComponent(SES));const j=await r.json();if(j.need_login){if(j.lang&&!localStorage.getItem('efl_lang')){lang=j.lang;applyLang()}return showLogin(j)}if(!j.ok)throw new Error(j.error);
+    ITEMS=j.items;CUSTOMER=j.customer||'';PREPAID=j.prepaid!==false;SHIP0=j.ship||{};ITEMS.forEach(i=>{i.ty=typeOf(i);BY[i.id]=i});
+    for(const k of Object.keys(cart))if(!BY[k])delete cart[k];save();
+    $('#menu').hidden=false;renderMenu();
+    const h=location.hash.slice(1);
+    if(h==='paid'||h==='cancel'){cart=h==='paid'?{}:cart;save();history.replaceState(null,'',location.pathname+location.search);showDone(h)}
+    else go(h&&MENU.some(m=>m[0]===h)?h:'home');
+    renderCart();setHH()}
   catch(e){$('#app').innerHTML='<div class="center">'+esc(t('bad'))+'</div>'}
 }
-
+window.addEventListener('resize',setHH);
 function showLogin(j){
   CUSTOMER=j.customer||'';
   if(!j.phone_hint){$('#app').innerHTML='<div class="done"><span class="mono" style="margin:0 auto">EFL</span><p>'+esc(t('noPhone'))+'</p></div>';return}
@@ -154,105 +258,211 @@ function showLogin(j){
     SES=x.session;try{localStorage.setItem(SK,SES)}catch(e){};$('#app').innerHTML='<div class="center">…</div>';load()}catch(e){$('#lerr').textContent=e.message;$('#vf').disabled=false}};
   $('#vf').onclick=vf;$('#code').addEventListener('input',e=>{if(e.target.value.replace(/\D/g,'').length===6)vf()});
 }
-function renderShell(){
-  const brands=[...new Set(ITEMS.map(i=>i.b).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-  const chip=(k,v,lab)=>`<button class="chip" data-f="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${esc(lab)}</button>`;
-  $('#app').innerHTML=`<section class="hero"><h1>${esc(t('title'))}</h1><p>${CUSTOMER?esc(CUSTOMER)+' · ':''}${esc(t('sub'))}</p></section>
-  <div class="tools"><div class="trow">
-    <input class="search" id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(F.q)}">
-    <div class="chips">${chip('g','all',t('all'))}${chip('g','Men',t('men'))}${chip('g','Women',t('women'))}${chip('g','Unisex',t('unisex'))}</div>
-    <div class="chips">${chip('ty','all',t('all'))}${chip('ty','fr',t('fr'))}${chip('ty','sets',t('sets'))}${chip('ty','minis',t('minis'))}${chip('ty','testers',t('testers'))}</div>
-    <select id="brand"><option value="">${esc(t('allBrands'))}</option>${brands.map(b=>`<option ${F.brand===b?'selected':''}>${esc(b)}</option>`).join('')}</select>
-    <select id="sort"><option value="brand">${esc(t('sortBrand'))}</option><option value="low" ${F.sort==='low'?'selected':''}>${esc(t('sortLow'))}</option><option value="high" ${F.sort==='high'?'selected':''}>${esc(t('sortHigh'))}</option></select>
-    <span class="count" id="count"></span>
-  </div></div><main><div class="grid" id="grid"></div><button class="more" id="more">${esc(t('more'))}</button></main>`;
-  let tm;$('#q').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{F.q=e.target.value;shown=60;renderGrid()},180)};
-  $('#brand').onchange=e=>{F.brand=e.target.value;shown=60;renderGrid()};
+function renderMenu(){
+  $('#mrow').innerHTML=MENU.filter(([k])=>has(k)).map(([k,l])=>`<button class="mi${k==='sp'?' hot':''}" data-go="${k}" aria-current="${VIEW===k}">${esc(t(l))}</button>`).join('');
+}
+function go(v){
+  VIEW=v;F.ty='all';F.brand='';F.sort='brand';shown=60;
+  if(v.startsWith('brand:')){F.brand=v.slice(6)}
+  document.querySelectorAll('.mi').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v||(v.startsWith('brand:')&&b.dataset.go==='brands')));
+  try{if(MENU.some(m=>m[0]===v)&&v!=='home')history.replaceState(null,'','#'+v);else history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  render();window.scrollTo(0,0);
+}
+function render(){
+  clearInterval(slideT);
+  if(VIEW==='home')return renderHome();
+  if(VIEW==='brands')return renderBrands();
+  return renderList();
+}
+const pick=(f,n)=>ITEMS.filter(i=>i.i&&f(i)).slice(0,n);
+function renderHome(){
+  const best=pick(i=>i.bs,40);
+  const bm=pick(i=>i.bs&&i.g==='Men',3),bw=pick(i=>i.bs&&i.g==='Women',3),bx=pick(i=>i.bs,6).filter((_,k)=>k%2===0).slice(0,3);
+  const sl=(k,imgs,to)=>`<div class="slide"><div class="st"><span class="kick">${esc(t(k+'k'))}</span><h2>${t(k+'h')}</h2><p>${esc(t(k+'p'))}</p><button class="cta" data-go="${to}">${esc(t(k+'c'))}</button></div><div class="sp">${imgs.map(i=>`<img src="${esc(img(i.i,500,620))}" alt="">`).join('')}</div></div>`;
+  const brandsCount={};ITEMS.forEach(i=>{if(i.b)brandsCount[i.b]=(brandsCount[i.b]||0)+1});
+  const bestBrand={};best.forEach(i=>bestBrand[i.b]=(bestBrand[i.b]||0)+1);
+  const topB=Object.keys(brandsCount).sort((a,b)=>(bestBrand[b]||0)-(bestBrand[a]||0)||brandsCount[b]-brandsCount[a]).slice(0,16);
+  const tile=(k,f)=>{const p=pick(f,1)[0];return `<button class="tile" data-go="${k}">${p?`<img src="${esc(img(p.i,360,440))}" alt="">`:''}<span class="tl"><span>${ITEMS.filter(POOL[k]).length} ${esc(t('items'))}</span><b>${esc(t(k))}</b></span></button>`};
+  $('#app').innerHTML=`<div class="wrap"><div class="slides" id="slides">${sl('b1',[bx[0],bx[1],bx[2]].filter(Boolean),'best')}${sl('b2',bm,'men')}${sl('b3',bw,'women')}<div class="dots">${[0,1,2].map(k=>`<button data-slide="${k}" aria-label="${k+1}"></button>`).join('')}</div></div>
+  <div class="strip">${t('strip').map(s=>`<span>✦ ${esc(s)}</span>`).join('')}</div>
+  ${CUSTOMER?`<p class="small" style="text-align:center;margin:6px 0 0">${esc(CUSTOMER)}${PREPAID?'':` · <span class="terms">${esc(t('termsLbl'))}</span>`}</p>`:''}
+  <section class="sec"><div class="sech"><h3>${esc(t('shopBy'))}</h3></div><div class="tiles">${tile('men',i=>i.bs&&i.g==='Men')}${tile('women',i=>i.bs&&i.g==='Women')}${tile('unisex',i=>i.g==='Unisex')}${has('sets')?tile('sets',i=>i.ty==='sets'):tile('all',i=>i.bs)}</div></section>
+  ${best.length?`<section class="sec"><div class="sech"><h3>${esc(t('best'))}</h3><button data-go="best">${esc(t('viewAll'))} →</button></div><div class="row">${best.slice(0,12).map(card).join('')}</div></section>`:''}
+  ${has('nw')?`<section class="sec"><div class="sech"><h3>${esc(t('nw'))}</h3><button data-go="nw">${esc(t('viewAll'))} →</button></div><div class="row">${ITEMS.filter(i=>i.nw).slice(0,12).map(card).join('')}</div></section>`:''}
+  ${has('sp')?`<section class="sec"><div class="sech"><h3>${esc(t('sp'))}</h3><button data-go="sp">${esc(t('viewAll'))} →</button></div><div class="row">${ITEMS.filter(i=>i.sp).slice(0,12).map(card).join('')}</div></section>`:''}
+  ${has('sets')?`<div class="promo"><b>${esc(t('promoT'))}</b><button class="cta" data-go="sets">${esc(t('promoC'))}</button></div>`:''}
+  <section class="sec"><div class="sech"><h3>${esc(t('topBrands'))}</h3><button data-go="brands">${esc(t('allBrandsBtn'))} →</button></div><div class="bchips">${topB.map(b=>`<button class="bchip" data-go="brand:${esc(b)}">${esc(b)}</button>`).join('')}</div></section>
+  <main></main></div>`;
+  slideI=0;showSlide(0);slideT=setInterval(()=>showSlide(slideI+1),6500);
+}
+function showSlide(n){const s=document.querySelectorAll('.slide');if(!s.length)return;slideI=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k===slideI));document.querySelectorAll('[data-slide]').forEach((b,k)=>b.setAttribute('aria-current',k===slideI))}
+function renderBrands(){
+  const c={};ITEMS.forEach(i=>{if(i.b)c[i.b]=(c[i.b]||0)+1});
+  const names=Object.keys(c).sort((a,b)=>a.localeCompare(b));let last='',h='';
+  names.forEach(b=>{const L1=/^[a-z]/i.test(b)?b[0].toUpperCase():'#';if(L1!==last){h+=`<h4>${L1}</h4>`;last=L1}h+=`<button data-go="brand:${esc(b)}">${esc(b)}<span>${c[b]}</span></button>`});
+  $('#app').innerHTML=`<div class="wrap"><div class="band"><div><span class="kick">${names.length} ${esc(t('brands'))}</span><h1>${esc(t('brands'))}</h1></div></div><div class="az">${h}</div><main></main></div>`;
+}
+function listTitle(){if(VIEW.startsWith('brand:'))return VIEW.slice(6);if(VIEW==='search')return t('resFor')+' “'+F.q+'”';return t(VIEW)}
+function renderList(){
+  const base=baseItems();
+  const brands=[...new Set(base.map(i=>i.b).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const tys=['fr','sets','minis','testers'].filter(k=>base.some(i=>i.ty===k));
+  const chip=(v,lab)=>`<button class="chip" data-ty="${v}" aria-pressed="${F.ty===v}">${esc(lab)}</button>`;
+  $('#app').innerHTML=`<div class="wrap"><div class="band"><div><span class="kick">Essence for Less · ${esc(t('cart')==='Cart'?'Wholesale':'Mayoreo')}</span><h1>${esc(listTitle())}</h1></div><p id="count"></p></div>
+  <div class="tools"><div class="trow">${tys.length>1?`<div class="chips">${chip('all',t('allT'))}${tys.map(k=>chip(k,t(k))).join('')}</div>`:''}
+    ${VIEW.startsWith('brand:')?'':`<select id="brand"><option value="">${esc(t('allBrands'))}</option>${brands.map(b=>`<option ${F.brand===b?'selected':''}>${esc(b)}</option>`).join('')}</select>`}
+    <select id="sort"><option value="brand">${esc(t('sortBrand'))}</option><option value="name" ${F.sort==='name'?'selected':''}>${esc(t('sortName'))}</option><option value="low" ${F.sort==='low'?'selected':''}>${esc(t('sortLow'))}</option><option value="high" ${F.sort==='high'?'selected':''}>${esc(t('sortHigh'))}</option></select>
+  </div></div><main><div class="grid" id="grid"></div><button class="more" id="more">${esc(t('more'))}</button></main></div>`;
+  if($('#brand'))$('#brand').onchange=e=>{F.brand=e.target.value;shown=60;renderGrid()};
   $('#sort').onchange=e=>{F.sort=e.target.value;shown=60;renderGrid()};
-  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F[b.dataset.f]=b.dataset.v;document.querySelectorAll(`.chip[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===F[b.dataset.f]));shown=60;renderGrid()});
+  document.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{F.ty=b.dataset.ty;document.querySelectorAll('[data-ty]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ty===F.ty));shown=60;renderGrid()});
   $('#more').onclick=()=>{shown+=60;renderGrid()};
-  renderGrid();
+  setHH();renderGrid();
+}
+function baseItems(){
+  if(VIEW==='search'){const q=F.q.trim().toLowerCase().split(/\s+/).filter(Boolean);return ITEMS.filter(i=>q.every(w=>((i.n||'')+' '+(i.b||'')+' '+(i.u||'')+' '+i.id+' '+(i.c||'')).toLowerCase().includes(w)))}
+  if(VIEW.startsWith('brand:'))return ITEMS.filter(i=>i.b===VIEW.slice(6));
+  return ITEMS.filter(POOL[VIEW]||POOL.all);
 }
 function filtered(){
-  const q=F.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let a=ITEMS.filter(i=>(F.g==='all'||i.g===F.g)&&(F.ty==='all'||i.ty===F.ty)&&(!F.brand||i.b===F.brand)&&(!q.length||q.every(w=>((i.n||'')+' '+(i.b||'')+' '+(i.u||'')).toLowerCase().includes(w))));
-  if(F.sort==='low')a=[...a].sort((x,y)=>x.p-y.p);else if(F.sort==='high')a=[...a].sort((x,y)=>y.p-x.p);
+  let a=baseItems().filter(i=>(F.ty==='all'||i.ty===F.ty)&&(VIEW.startsWith('brand:')||!F.brand||i.b===F.brand));
+  if(F.sort==='low')a=[...a].sort((x,y)=>x.p-y.p);else if(F.sort==='high')a=[...a].sort((x,y)=>y.p-x.p);else if(F.sort==='name')a=[...a].sort((x,y)=>x.n.localeCompare(y.n));
   return a;
 }
 function card(i){
-  const inC=cart[i.id]||0;
-  const badge=i.ty==='sets'?t('sets'):i.ty==='minis'?t('minis'):i.ty==='testers'?t('testers'):'';
-  return `<div class="card" data-id="${i.id}"><div class="ph" data-open="${i.id}">${badge?`<span class="badge">${esc(badge)}</span>`:''}${i.i?`<img loading="lazy" src="${esc(img(i.i))}" alt="${esc(i.n)}">`:`<span class="none">${esc(t('noImg'))}</span>`}</div>
+  const inC=cart[i.id]||0;const b=[];
+  if(i.sp)b.push(['r',t('sp')]);if(i.nw)b.push(['g',t('nw')]);if(i.bs)b.push(['',t('best')]);
+  if(i.ty!=='fr')b.push(['',t(i.ty)]);
+  return `<div class="card" data-id="${i.id}"><div class="ph" data-open="${i.id}"><span class="badges">${b.slice(0,2).map(([c,l])=>`<span class="badge ${c}">${esc(l)}</span>`).join('')}</span>${i.i?`<img loading="lazy" src="${esc(img(i.i))}" alt="${esc(i.n)}">`:`<span class="none">${esc(t('noImg'))}</span>`}</div>
   <div class="info"><span class="brand">${esc(i.b)}</span><span class="name" data-open="${i.id}">${esc(i.n)}</span><span class="meta">${esc(size(i))}</span>
   <div class="price"><b>${money(i.p)}</b>${i.m?`<s>${esc(t('retail'))} ${money(i.m)}</s>`:''}</div>
-  <div class="add"><div class="qty"><button data-dec="${i.id}" aria-label="-">−</button><input type="number" min="1" inputmode="numeric" value="${inC||1}" id="q${i.id}"><button data-inc="${i.id}" aria-label="+">+</button></div><button class="btn" data-add="${i.id}">${esc(t('add'))}</button></div>
-  <span class="incart" id="ic${i.id}">${inC?esc(t('added'))+' '+inC:''}</span></div></div>`;
+  <div class="add"><div class="qty"><button data-dec="${i.id}" aria-label="-">−</button><input type="number" min="1" inputmode="numeric" value="${inC||1}" data-q="${i.id}"><button data-inc="${i.id}" aria-label="+">+</button></div><button class="btn" data-add="${i.id}">${esc(t('add'))}</button></div>
+  <span class="incart" data-ic="${i.id}">${inC?esc(t('added'))+' '+inC:''}</span></div></div>`;
 }
 function renderGrid(){
   const a=filtered();$('#count').textContent=a.length+' '+t('items');
-  $('#grid').innerHTML=a.slice(0,shown).map(card).join('');
+  $('#grid').innerHTML=a.length?a.slice(0,shown).map(card).join(''):`<p class="center" style="grid-column:1/-1">${esc(t('noRes'))}</p>`;
   $('#more').style.display=a.length>shown?'block':'none';
 }
+let hqT;$('#hq').addEventListener('input',e=>{clearTimeout(hqT);hqT=setTimeout(()=>{const v=e.target.value.trim();if(!ITEMS.length)return;if(!v){if(VIEW==='search')go('home');return}F.q=v;if(VIEW!=='search'){VIEW='search';document.querySelectorAll('.mi').forEach(b=>b.setAttribute('aria-current',false));renderList()}else{$('.band h1').textContent=listTitle();shown=60;renderGrid()}},220)});
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+const setIC=(id,n)=>document.querySelectorAll(`[data-ic="${id}"]`).forEach(x=>x.textContent=n?t('added')+' '+n:'');
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-add],[data-inc],[data-dec],[data-open],[data-close],[data-mclose],[data-rm],[data-cinc],[data-cdec]');if(!el)return;
+  const el=e.target.closest('[data-go],[data-slide],[data-add],[data-inc],[data-dec],[data-open],[data-close],[data-mclose],[data-rm],[data-cinc],[data-cdec]');if(!el)return;
   const d=el.dataset;
-  if(d.inc||d.dec){const inp=$('#q'+(d.inc||d.dec));inp.value=Math.max(1,(parseInt(inp.value)||1)+(d.inc?1:-1))}
-  else if(d.add){const n=Math.max(1,parseInt($('#q'+d.add).value)||1);cart[d.add]=n;save();renderCart();const ic=$('#ic'+d.add);if(ic)ic.textContent=t('added')+' '+n;el.textContent='✓';setTimeout(()=>el.textContent=t('add'),900)}
+  if(d.go){$('#hq').value='';$('#modal').classList.remove('open');go(d.go)}
+  else if(d.slide){showSlide(+d.slide);clearInterval(slideT)}
+  else if(d.inc||d.dec){const inp=el.parentElement.querySelector('input');inp.value=Math.max(1,(parseInt(inp.value)||1)+(d.inc?1:-1))}
+  else if(d.add){const n=Math.max(1,parseInt(el.parentElement.querySelector('input').value)||1);cart[d.add]=n;save();RATES=null;renderCart();setIC(d.add,n);el.textContent='✓';setTimeout(()=>el.textContent=t('add'),900)}
   else if(d.open)openItem(BY[d.open]);
   else if(d.close!==undefined)$('#drawer').classList.remove('open');
   else if(d.mclose!==undefined)$('#modal').classList.remove('open');
-  else if(d.rm){delete cart[d.rm];save();renderCart();const ic=$('#ic'+d.rm);if(ic)ic.textContent=''}
-  else if(d.cinc||d.cdec){const id=d.cinc||d.cdec;cart[id]=Math.max(1,(cart[id]||1)+(d.cinc?1:-1));save();renderCart()}
+  else if(d.rm){delete cart[d.rm];save();RATES=null;renderCart();setIC(d.rm,0)}
+  else if(d.cinc||d.cdec){const id=d.cinc||d.cdec;cart[id]=Math.max(1,(cart[id]||1)+(d.cinc?1:-1));save();RATES=null;renderCart()}
 });
 $('#openCart').onclick=()=>{renderCart();$('#drawer').classList.add('open')};
 function openItem(i){
   if(!i)return;
   $('#mbox').innerHTML=`<button class="mclose" data-mclose aria-label="Close">×</button><div class="mimg">${i.i?`<img src="${esc(img(i.i,900,1100))}" alt="${esc(i.n)}">`:`<span class="none">${esc(t('noImg'))}</span>`}</div>
-  <div class="mtxt"><span class="brand">${esc(i.b)}</span><h3>${esc(i.n)}</h3><div class="meta">${esc(size(i))}${i.g?' · '+esc(i.g):''}</div>
+  <div class="mtxt"><button class="brand" data-go="brand:${esc(i.b)}" style="background:none;border:0;padding:0;cursor:pointer">${esc(i.b)}</button><h3>${esc(i.n)}</h3><div class="meta">${esc(size(i))}${i.g?' · '+esc(i.g):''}</div>
   <div class="price" style="margin:10px 0"><b style="font-size:28px">${money(i.p)}</b>${i.m?`<s>${esc(t('retail'))} ${money(i.m)}</s>`:''}</div>
   ${i.f?`<div style="font:italic 500 16px 'Cormorant Garamond',serif;margin:6px 0">${esc(i.f)}</div>`:''}
   ${(i.nt||i.nh||i.nb)?`<div class="notes">${i.nt?`<div><b>${t('top')}</b>${esc(i.nt)}</div>`:''}${i.nh?`<div><b>${t('heart')}</b>${esc(i.nh)}</div>`:''}${i.nb?`<div><b>${t('base')}</b>${esc(i.nb)}</div>`:''}</div>`:''}
   ${i.sc?`<p class="small"><b>${esc(t('setC'))}:</b> ${esc(i.sc)}</p>`:''}
   ${i.d?`<p class="small" style="font-size:12.5px">${esc(i.d)}</p>`:''}
-  ${i.u?`<p class="small">${t('upc')} ${esc(i.u)}</p>`:''}
-  <div class="add"><div class="qty"><button data-dec="${i.id}m">−</button><input type="number" min="1" value="${cart[i.id]||1}" id="q${i.id}m"><button data-inc="${i.id}m">+</button></div><button class="btn" id="madd">${esc(t('add'))}</button></div></div>`;
-  $('#madd').onclick=()=>{const n=Math.max(1,parseInt($('#q'+i.id+'m').value)||1);cart[i.id]=n;save();renderCart();const ic=$('#ic'+i.id);if(ic)ic.textContent=t('added')+' '+n;$('#modal').classList.remove('open')};
+  <p class="small">${i.u?`${t('upc')} ${esc(i.u)} · `:''}${t('sku')} EFL-${i.id}</p>
+  <div class="add"><div class="qty"><button data-dec="m">−</button><input type="number" min="1" value="${cart[i.id]||1}" id="mq"><button data-inc="m">+</button></div><button class="btn" id="madd">${esc(t('add'))}</button></div></div>`;
+  $('#madd').onclick=()=>{const n=Math.max(1,parseInt($('#mq').value)||1);cart[i.id]=n;save();RATES=null;renderCart();setIC(i.id,n);$('#modal').classList.remove('open')};
   $('#modal').classList.add('open');
 }
+let SHIPSEL='';
+const CF=['cn','cp','ce','sn','sa1','sa2','sc','ss','sz','sco','sacct','cnotes'];
+function formVals(){const o={};CF.forEach(k=>{const el=$('#'+k);if(el)o[k]=el.value});return o}
+function savedForm(){try{return JSON.parse(localStorage.getItem('efl_ck_'+T.slice(0,12))||'null')}catch(e){return null}}
+function keepForm(){try{localStorage.setItem('efl_ck_'+T.slice(0,12),JSON.stringify({...formVals(),notes:undefined}))}catch(e){}}
+function cartTotals(){const ids=Object.keys(cart).filter(k=>BY[k]);let sub=0,units=0;ids.forEach(k=>{sub+=cart[k]*BY[k].p;units+=cart[k]});return{ids,sub:Math.round(sub*100)/100,units}}
+function shipAmt(){if(!SHIPSEL||!SHIPSEL.startsWith('ups:')||!RATES)return 0;const r=RATES.rates.find(x=>'ups:'+x.code===SHIPSEL);return r?r.amount:0}
 function renderCart(){
-  const ids=Object.keys(cart).filter(k=>BY[k]);
-  const units=ids.reduce((a,k)=>a+cart[k],0);$('#cartCount').textContent=units;
+  const {ids,sub,units}=cartTotals();$('#cartCount').textContent=units;
   if(!ids.length){$('#cartBody').innerHTML=`<p class="small" style="padding:20px 0">${esc(t('empty'))}</p>`;$('#cartFoot').innerHTML='';return}
-  let sub=0;
-  const lines=ids.map(k=>{const i=BY[k],q=cart[k];sub+=q*i.p;return `<div class="line">${i.i?`<img src="${esc(img(i.i,120,140))}" alt="">`:'<span></span>'}<div style="min-width:0"><div class="n">${esc(i.n)}</div><div class="s">${money(i.p)} ${esc(t('each'))}</div><button class="rm" data-rm="${k}">${esc(t('remove'))}</button></div>
+  const cur=$('#cn')?formVals():(savedForm()||{});
+  const s0=SHIP0||{};const v=(k,d)=>esc(cur[k]!=null&&cur[k]!==''?cur[k]:(d??''));
+  const lines=ids.map(k=>{const i=BY[k],q=cart[k];return `<div class="cline">${i.i?`<img src="${esc(img(i.i,120,140))}" alt="">`:'<span></span>'}<div style="min-width:0"><div class="n">${esc(i.n)}</div><div class="s">${money(i.p)} ${esc(t('each'))}${i.u?' · '+esc(i.u):''}</div><button class="rm" data-rm="${k}">${esc(t('remove'))}</button></div>
   <div style="text-align:right"><div class="qty" style="margin-bottom:4px"><button data-cdec="${k}">−</button><input type="number" min="1" value="${q}" data-cq="${k}"><button data-cinc="${k}">+</button></div><b>${money(q*i.p)}</b></div></div>`}).join('');
-  const f=(()=>{try{return JSON.parse(localStorage.getItem('efl_contact')||'{}')}catch(e){return{}}})();
-  const keep={name:$('#cn')?.value,phone:$('#cp')?.value,email:$('#ce')?.value,ship_to:$('#cs')?.value,notes:$('#cnotes')?.value};
-  const v=k=>esc(keep[k]!=null?keep[k]:(f[k]||''));
-  $('#cartBody').innerHTML=lines+`<p class="small" style="margin-top:14px">${esc(t('shipNote'))}</p>
-  <label for="cn">${esc(t('name'))}</label><input class="in" id="cn" value="${v('name')}">
-  <label for="cp">${esc(t('phone'))}</label><input class="in" id="cp" inputmode="tel" value="${v('phone')}">
-  <label for="ce">${esc(t('email'))}</label><input class="in" id="ce" type="email" value="${v('email')}">
-  <label for="cs">${esc(t('shipto'))}</label><textarea class="in" id="cs">${v('ship_to')}</textarea>
-  <label for="cnotes">${esc(t('notes'))}</label><textarea class="in" id="cnotes">${keep.notes?esc(keep.notes):''}</textarea>`;
-  document.querySelectorAll('[data-cq]').forEach(inp=>inp.onchange=()=>{cart[inp.dataset.cq]=Math.max(1,parseInt(inp.value)||1);save();renderCart()});
-  $('#cartFoot').innerHTML=`<div class="tot"><span>${esc(t('subtotal'))}</span><span>${money(sub)}</span></div><div class="small">${ids.length} ${esc(t('lines'))} · ${units} ${esc(t('units'))}</div>
-  <div class="err" id="cerr"></div><button class="btn gold" id="send" style="width:100%;margin-top:10px;padding:12px">${esc(t('send'))} · ${money(sub)}</button>`;
+  const ctry=(()=>{const c=String(cur.sco||s0.country||'US').toUpperCase();return /MEX|^MX$/.test(c)?'MX':/CANAD|^CA$/.test(c)?'CA':/^US$|UNITED STATES|USA/.test(c)?'US':'OTHER'})();
+  const opt=(val,title,subt,amt)=>`<label class="opt"><input type="radio" name="ship" value="${val}" ${SHIPSEL===val?'checked':''}><span class="ol"><b>${esc(title)}</b>${subt?`<span>${esc(subt)}</span>`:''}</span>${amt!=null?`<span class="oa">${amt}</span>`:''}</label>`;
+  const rateOpts=RATES?(RATES.rates.length?RATES.rates.map(r=>opt('ups:'+r.code,r.label,r.days?r.days+' '+t(r.days===1?'day':'days'):'',money(r.amount))).join(''):`<p class="err">${esc(RATES.error||'UPS')}</p>`):'';
+  $('#cartBody').innerHTML=lines+`
+  <div class="step"><h4>${esc(t('s1'))}</h4>
+    <label for="sn">${esc(t('company'))}</label><input class="in" id="sn" value="${v('sn',s0.name)}">
+    <label for="sa1">${esc(t('addr'))}</label><input class="in" id="sa1" autocomplete="address-line1" value="${v('sa1',s0.a1)}">
+    <label for="sa2">${esc(t('addr2'))}</label><input class="in" id="sa2" autocomplete="address-line2" value="${v('sa2',s0.a2)}">
+    <div class="three"><div><label for="sc">${esc(t('city'))}</label><input class="in" id="sc" value="${v('sc',s0.city)}"></div><div><label for="ss">${esc(t('state'))}</label><input class="in" id="ss" value="${v('ss',s0.state)}"></div><div><label for="sz">${esc(t('zip'))}</label><input class="in" id="sz" value="${v('sz',s0.zip)}"></div></div>
+    <label for="sco">${esc(t('country'))}</label><select class="in" id="sco" style="border-radius:8px"><option value="US" ${ctry==='US'?'selected':''}>United States</option><option value="MX" ${ctry==='MX'?'selected':''}>México</option><option value="CA" ${ctry==='CA'?'selected':''}>Canada</option></select>
+    <div class="two"><div><label for="cn">${esc(t('name'))}</label><input class="in" id="cn" value="${v('cn')}"></div><div><label for="cp">${esc(t('phone'))}</label><input class="in" id="cp" inputmode="tel" value="${v('cp')}"></div></div>
+    <label for="ce">${esc(t('email'))}</label><input class="in" id="ce" type="email" value="${v('ce')}">
+  </div>
+  <div class="step"><h4>${esc(t('s2'))}</h4>
+    ${RATES?'':`<button class="btn line" id="getRates" style="width:100%;padding:10px">${esc(t('getRates'))}</button>`}
+    <div id="rates">${rateOpts}</div>
+    ${opt('pickup',t('pickup'),t('pickupS'),money(0))}
+    ${opt('own',t('ownAcct'),t('ownAcctS'),null)}
+    <div id="acctBox" ${SHIPSEL==='own'?'':'hidden'}><label for="sacct">${esc(t('acctNo'))}</label><input class="in" id="sacct" value="${v('sacct')}"></div>
+    ${opt('quote',t('quote'),t('quoteS'),null)}
+  </div>
+  <div class="step"><h4>${esc(t('s3'))}</h4><p class="small" style="margin:0">${esc(PREPAID?t('prepaidNote'):t('termsNote'))}</p>
+    <label for="cnotes">${esc(t('notes'))}</label><textarea class="in" id="cnotes">${cur.cnotes?esc(cur.cnotes):''}</textarea></div>`;
+  document.querySelectorAll('[data-cq]').forEach(inp=>inp.onchange=()=>{cart[inp.dataset.cq]=Math.max(1,parseInt(inp.value)||1);save();RATES=null;if(SHIPSEL.startsWith('ups:'))SHIPSEL='';renderCart()});
+  CF.forEach(k=>{const el=$('#'+k);if(el)el.addEventListener('change',()=>{keepForm();if(['sa1','sc','ss','sz','sco'].includes(k)&&RATES){RATES=null;if(SHIPSEL.startsWith('ups:'))SHIPSEL='';renderCart()}})});
+  document.querySelectorAll('input[name=ship]').forEach(r=>r.onchange=()=>{SHIPSEL=r.value;$('#acctBox').hidden=SHIPSEL!=='own';renderFoot()});
+  if($('#getRates'))$('#getRates').onclick=getRates;
+  renderFoot();
+}
+function renderFoot(){
+  const {ids,sub,units}=cartTotals();if(!ids.length)return;
+  const sh=shipAmt(),known=SHIPSEL.startsWith('ups:')||SHIPSEL==='pickup';
+  $('#cartFoot').innerHTML=`<div class="sub2"><span>${esc(t('subtotal'))} · ${ids.length} ${esc(t('lines'))} · ${units} ${esc(t('units'))}</span><span>${money(sub)}</span></div>
+  <div class="sub2"><span>${esc(t('shipping'))}</span><span>${known?money(sh):'—'}</span></div>
+  <div class="tot"><span>${esc(t('total'))}</span><span>${money(sub+sh)}</span></div>
+  <div class="err" id="cerr"></div><button class="btn gold" id="send" style="width:100%;margin-top:10px;padding:12px">${esc(PREPAID?t('payNow'):t('place'))} · ${money(sub+sh)}</button>`;
   $('#send').onclick=send;
 }
+function shipTo(){return{name:$('#sn').value.trim(),a1:$('#sa1').value.trim(),a2:$('#sa2').value.trim(),city:$('#sc').value.trim(),state:$('#ss').value.trim(),zip:$('#sz').value.trim(),country:$('#sco').value}}
+async function getRates(){
+  const to=shipTo();if(!to.a1||!to.city||!to.zip){$('#rates').innerHTML=`<p class="err">${esc(t('needAddr'))}</p>`;return}
+  keepForm();$('#getRates').disabled=true;$('#rates').innerHTML=`<p class="small">${esc(t('ratesLoading'))}</p>`;
+  try{const j=await post({a:'rates',t:T,s:SES,to,units:cartTotals().units});if(j.error==='login_required'){SES='';return load()}
+    RATES=j.ok?j:{rates:[],error:j.error};if(j.ok&&j.rates.length&&!SHIPSEL)SHIPSEL='ups:'+j.rates[0].code}catch(e){RATES={rates:[],error:e.message}}
+  renderCart();
+}
 async function send(){
-  const contact={name:$('#cn').value.trim(),phone:$('#cp').value.trim(),email:$('#ce').value.trim(),ship_to:$('#cs').value.trim()};
-  if(!contact.name||!contact.phone){$('#cerr').textContent=t('need');return}
-  try{localStorage.setItem('efl_contact',JSON.stringify(contact))}catch(e){}
-  const b=$('#send');b.disabled=true;b.textContent=t('sending');$('#cerr').textContent='';
-  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:T,s:SES,lines:Object.keys(cart).map(k=>({id:+k,qty:cart[k]})),contact,notes:$('#cnotes').value})});
-    const j=await r.json();if(j.error==='login_required'){SES='';$('#drawer').classList.remove('open');return load()}if(!j.ok)throw new Error(j.error==='link_invalid'?t('bad'):j.error||'Error');
-    cart={};save();renderCart();$('#drawer').classList.remove('open');
-    $('#app').innerHTML=`<div class="done"><span class="mono" style="margin:0 auto">EFL</span><h2>${esc(t('thanks'))}</h2><p class="small">${esc(t('orderNo'))}</p><p style="font:600 26px 'Cormorant Garamond',serif;margin:0">${esc(j.order_number)}</p><p>${money(j.subtotal)}</p><p class="small">${esc(t('doneNote'))}</p><button class="btn" id="back" style="padding:10px 22px;flex:none">${esc(t('again'))}</button></div>`;
-    $('#back').onclick=()=>renderShell();window.scrollTo(0,0);
-  }catch(e){$('#cerr').textContent=e.message;b.disabled=false;b.textContent=t('send')}
+  const to=shipTo(),contact={name:$('#cn').value.trim(),phone:$('#cp').value.trim(),email:$('#ce').value.trim(),ship_to:[to.name,to.a1,to.a2,[to.city,to.state,to.zip].filter(Boolean).join(' '),to.country].filter(Boolean).join(', ')};
+  const err=m=>{$('#cerr').textContent=m};const sel=SHIPSEL;
+  if(!contact.name||!contact.phone)return err(t('need'));
+  if(SHIPSEL!=='pickup'&&(!to.a1||!to.city||!to.zip))return err(t('needAddr'));
+  if(!SHIPSEL)return err(t('chooseShip'));
+  keepForm();
+  const r=SHIPSEL.startsWith('ups:')&&RATES?RATES.rates.find(x=>'ups:'+x.code===SHIPSEL):null;
+  const ship={code:r?r.code:'',label:r?r.label:SHIPSEL==='pickup'?'Pickup in Los Angeles':SHIPSEL==='own'?'Customer carrier account':'Freight / forwarder quote',amount:r?r.amount:0,account:SHIPSEL==='own'?$('#sacct').value.trim():'',pay_now:PREPAID};
+  const b=$('#send');b.disabled=true;b.textContent=t('sending');err('');
+  try{const j=await post({t:T,s:SES,lines:Object.keys(cart).map(k=>({id:+k,qty:cart[k]})),contact,notes:$('#cnotes').value,ship,to});
+    if(j.error==='login_required'){SES='';$('#drawer').classList.remove('open');return load()}if(!j.ok)throw new Error(j.error==='link_invalid'?t('bad'):j.error||'Error');
+    cart={};save();RATES=null;SHIPSEL='';
+    if(PREPAID&&j.total>0&&(sel.startsWith('ups:')||sel==='pickup')){
+      b.textContent=t('opening');
+      const p=await post({a:'pay',t:T,s:SES,order_number:j.order_number});
+      if(p.ok){$('#payf').action=p.action;$('#payt').value=p.token;$('#payf').submit();return}
+    }
+    renderCart();$('#drawer').classList.remove('open');showDone('sent',j);
+  }catch(e){err(e.message);b.disabled=false;b.textContent=PREPAID?t('payNow'):t('place')}
+}
+function showDone(kind,j){
+  const h=kind==='paid'?[t('paidT'),t('paidS')]:kind==='cancel'?[t('cancelT'),t('cancelS')]:[t('thanks'),t('doneNote')];
+  $('#app').innerHTML=`<div class="wrap"><div class="done"><span class="mono" style="margin:0 auto">EFL</span><h2>${esc(h[0])}</h2>${j?`<p class="small">${esc(t('orderNo'))}</p><p style="font:600 26px 'Cormorant Garamond',serif;margin:0">${esc(j.order_number)}</p><p>${money(j.total??j.subtotal)}</p>`:''}<p class="small">${esc(h[1])}</p><button class="btn" data-go="home" style="padding:10px 22px;flex:none">${esc(t('again'))}</button></div></div>`;
+  window.scrollTo(0,0);
 }
 load();
 </script>
 </body>
 </html>
+
