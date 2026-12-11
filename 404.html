@@ -24,6 +24,8 @@ header{position:sticky;top:0;z-index:20;background:var(--black);color:var(--gold
 .hright{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .cartbtn{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;letter-spacing:.5px;white-space:nowrap}
 .cartbtn b{background:var(--gold);color:var(--black);border-radius:999px;padding:1px 7px;margin-left:6px;font-size:12px}
+.acct{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;max-width:200px;min-width:0}.acct b{color:var(--lgold);font:600 12px Montserrat;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.acct span{font:600 8.5px Montserrat;letter-spacing:1.6px;text-transform:uppercase;color:#9c917c}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px}.welcome b{font:600 20px 'Cormorant Garamond',serif}
 .lang{background:none;border:0;color:var(--gold);cursor:pointer;font:600 11px Montserrat;letter-spacing:1px;padding:4px}
 nav.menu{border-top:1px solid #2a261f;border-bottom:1.5px solid var(--gold);background:var(--black)}
 .mrow{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:0}
@@ -163,7 +165,7 @@ footer{background:var(--black);color:var(--gold);text-align:center;font:500 10px
 <header id="hdr"><div class="wrap hrow">
   <a class="logo" data-go="home"><span class="mono">EFL</span><span class="script">Essence for Less</span></a>
   <div class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" autocomplete="off"></div>
-  <div class="hright"><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
+  <div class="hright"><div class="acct" id="acct" hidden><span id="acctL">Account</span><b id="acctN"></b></div><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
 </div>
 <nav class="menu" id="menu" hidden><div class="wrap mrow" id="mrow"></div></nav></header>
 <div id="app"><div class="center">Loading…</div></div>
@@ -224,8 +226,8 @@ const MENU=[['home','home'],['men','men'],['women','women'],['unisex','unisex'],
 const POOL={all:i=>true,men:i=>i.g==='Men',women:i=>i.g==='Women',unisex:i=>i.g==='Unisex',kids:isKid,best:i=>i.bs,nw:i=>i.nw,sp:i=>i.sp,sets:i=>i.ty==='sets',testers:i=>i.ty==='testers'};
 const has=k=>!POOL[k]||ITEMS.some(POOL[k]);
 
-function applyLang(){document.documentElement.lang=lang;$('#tCart').textContent=t('cart');$('#tYourOrder').textContent=t('yourOrder');$('#langBtn').textContent=lang==='en'?'ES':'EN';$('#hq').placeholder=t('search')}
-$('#langBtn').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('efl_lang',lang)}catch(e){};applyLang();if(ITEMS.length){renderMenu();render()}renderCart()};
+function applyLang(){document.documentElement.lang=lang;$('#tCart').textContent=t('cart');$('#tYourOrder').textContent=t('yourOrder')+(CUSTOMER?' · '+CUSTOMER:'');$('#langBtn').textContent=lang==='en'?'ES':'EN';$('#hq').placeholder=t('search')}
+$('#langBtn').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('efl_lang',lang)}catch(e){};applyLang();if(ITEMS.length){renderMenu();showAcct();render()}renderCart()};
 
 async function load(){
   applyLang();
@@ -233,7 +235,7 @@ async function load(){
   try{const r=await fetch(API+'?t='+T+'&s='+encodeURIComponent(SES));const j=await r.json();if(j.need_login){if(j.lang&&!localStorage.getItem('efl_lang')){lang=j.lang;applyLang()}return showLogin(j)}if(!j.ok)throw new Error(j.error);
     ITEMS=j.items;CUSTOMER=j.customer||'';PREPAID=j.prepaid!==false;SHIP0=j.ship||{};ITEMS.forEach(i=>{i.ty=typeOf(i);BY[i.id]=i});
     for(const k of Object.keys(cart))if(!BY[k])delete cart[k];save();
-    $('#menu').hidden=false;renderMenu();
+    $('#menu').hidden=false;renderMenu();showAcct();
     const h=location.hash.slice(1);
     if(h==='paid'||h==='cancel'){cart=h==='paid'?{}:cart;save();history.replaceState(null,'',location.pathname+location.search);showDone(h)}
     else go(h&&MENU.some(m=>m[0]===h)?h:'home');
@@ -258,6 +260,7 @@ function showLogin(j){
     SES=x.session;try{localStorage.setItem(SK,SES)}catch(e){};$('#app').innerHTML='<div class="center">…</div>';load()}catch(e){$('#lerr').textContent=e.message;$('#vf').disabled=false}};
   $('#vf').onclick=vf;$('#code').addEventListener('input',e=>{if(e.target.value.replace(/\D/g,'').length===6)vf()});
 }
+function showAcct(){if(!CUSTOMER)return;$('#acct').hidden=false;$('#acctN').textContent=CUSTOMER;$('#acctL').textContent=(lang==='es'?'Cuenta':'Account')+' · '+(PREPAID?(lang==='es'?'Prepago':'Prepaid'):(lang==='es'?'Crédito':'Terms'))}
 function renderMenu(){
   $('#mrow').innerHTML=MENU.filter(([k])=>has(k)).map(([k,l])=>`<button class="mi${k==='sp'?' hot':''}" data-go="${k}" aria-current="${VIEW===k}">${esc(t(l))}</button>`).join('');
 }
@@ -285,7 +288,7 @@ function renderHome(){
   const tile=(k,f)=>{const p=pick(f,1)[0];return `<button class="tile" data-go="${k}">${p?`<img src="${esc(img(p.i,360,440))}" alt="">`:''}<span class="tl"><span>${ITEMS.filter(POOL[k]).length} ${esc(t('items'))}</span><b>${esc(t(k))}</b></span></button>`};
   $('#app').innerHTML=`<div class="wrap"><div class="slides" id="slides">${sl('b1',[bx[0],bx[1],bx[2]].filter(Boolean),'best')}${sl('b2',bm,'men')}${sl('b3',bw,'women')}<div class="dots">${[0,1,2].map(k=>`<button data-slide="${k}" aria-label="${k+1}"></button>`).join('')}</div></div>
   <div class="strip">${t('strip').map(s=>`<span>✦ ${esc(s)}</span>`).join('')}</div>
-  ${CUSTOMER?`<p class="small" style="text-align:center;margin:6px 0 0">${esc(CUSTOMER)}${PREPAID?'':` · <span class="terms">${esc(t('termsLbl'))}</span>`}</p>`:''}
+  ${CUSTOMER?`<div class="welcome"><div><span class="kick">${lang==='es'?'Su cuenta de mayoreo':'Your wholesale account'}</span><br><b>${lang==='es'?'Bienvenido':'Welcome'}, ${esc(CUSTOMER)}</b></div><span class="terms">${esc(PREPAID?(lang==='es'?'Prepago · pague con tarjeta':'Prepaid · pay by card'):t('termsLbl'))}</span></div>`:''}
   <section class="sec"><div class="sech"><h3>${esc(t('shopBy'))}</h3></div><div class="tiles">${tile('men',i=>i.bs&&i.g==='Men')}${tile('women',i=>i.bs&&i.g==='Women')}${tile('unisex',i=>i.g==='Unisex')}${has('sets')?tile('sets',i=>i.ty==='sets'):tile('all',i=>i.bs)}</div></section>
   ${best.length?`<section class="sec"><div class="sech"><h3>${esc(t('best'))}</h3><button data-go="best">${esc(t('viewAll'))} →</button></div><div class="row">${best.slice(0,12).map(card).join('')}</div></section>`:''}
   ${has('nw')?`<section class="sec"><div class="sech"><h3>${esc(t('nw'))}</h3><button data-go="nw">${esc(t('viewAll'))} →</button></div><div class="row">${ITEMS.filter(i=>i.nw).slice(0,12).map(card).join('')}</div></section>`:''}
@@ -360,7 +363,7 @@ document.addEventListener('click',e=>{
   else if(d.rm){delete cart[d.rm];save();RATES=null;renderCart();setIC(d.rm,0)}
   else if(d.cinc||d.cdec){const id=d.cinc||d.cdec;cart[id]=Math.max(1,(cart[id]||1)+(d.cinc?1:-1));save();RATES=null;renderCart()}
 });
-$('#openCart').onclick=()=>{renderCart();$('#drawer').classList.add('open')};
+$('#openCart').onclick=()=>{$('#tYourOrder').textContent=t('yourOrder')+(CUSTOMER?' · '+CUSTOMER:'');renderCart();$('#drawer').classList.add('open')};
 function openItem(i){
   if(!i)return;
   $('#mbox').innerHTML=`<button class="mclose" data-mclose aria-label="Close">×</button><div class="mimg">${i.i?`<img src="${esc(img(i.i,900,1100))}" alt="${esc(i.n)}">`:`<span class="none">${esc(t('noImg'))}</span>`}</div>
