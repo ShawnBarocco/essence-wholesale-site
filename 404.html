@@ -26,6 +26,13 @@ header{position:sticky;top:0;z-index:20;background:var(--black);color:var(--gold
 .cartbtn b{background:var(--gold);color:var(--black);border-radius:999px;padding:1px 7px;margin-left:6px;font-size:12px}
 .acct{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;max-width:200px;min-width:0}.acct b{color:var(--lgold);font:600 12px Montserrat;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.acct span{font:600 8.5px Montserrat;letter-spacing:1.6px;text-transform:uppercase;color:#9c917c}
 .welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px}.welcome b{font:600 20px 'Cormorant Garamond',serif}
+.acard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.acard h3{margin:0 0 10px;font:600 22px 'Cormorant Garamond',serif}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:13px}.kv dt{color:var(--mute);font:600 9.5px Montserrat;letter-spacing:1.5px;text-transform:uppercase;padding-top:2px}.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.otab{overflow-x:auto}.otab table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}.otab th{text-align:left;font:600 9.5px Montserrat;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}.otab td{padding:10px;border-bottom:1px solid var(--line)}.otab td.r,.otab th.r{text-align:right}
+.st{display:inline-block;font:600 9.5px Montserrat;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--cream);color:var(--dgold)}.st.ok{background:#e7f1e6;color:#2d6a2b}
+@media (max-width:760px){.agrid{grid-template-columns:1fr}.kv{grid-template-columns:110px 1fr}}
 .lang{background:none;border:0;color:var(--gold);cursor:pointer;font:600 11px Montserrat;letter-spacing:1px;padding:4px}
 nav.menu{border-top:1px solid #2a261f;border-bottom:1.5px solid var(--gold);background:var(--black)}
 .mrow{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:0}
@@ -165,7 +172,7 @@ footer{background:var(--black);color:var(--gold);text-align:center;font:500 10px
 <header id="hdr"><div class="wrap hrow">
   <a class="logo" data-go="home"><span class="mono">EFL</span><span class="script">Essence for Less</span></a>
   <div class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" autocomplete="off"></div>
-  <div class="hright"><div class="acct" id="acct" hidden><span id="acctL">Account</span><b id="acctN"></b></div><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
+  <div class="hright"><div class="acct" id="acct" hidden data-go="account" style="cursor:pointer" title="My account"><span id="acctL">Account</span><b id="acctN"></b></div><button class="lang" id="langBtn">ES</button><button class="cartbtn" id="openCart"><span id="tCart">Cart</span><b id="cartCount">0</b></button></div>
 </div>
 <nav class="menu" id="menu" hidden><div class="wrap mrow" id="mrow"></div></nav></header>
 <div id="app"><div class="center">Loading…</div></div>
@@ -192,7 +199,7 @@ loginT:'Verify it\'s you',loginS:'For your security we send a 6-digit code by Wh
 b1k:'Wholesale collection',b1h:'Designer fragrance, <i>wholesale</i> prices',b1p:'More than 1,100 authentic perfumes from the brands your customers ask for. Any quantity, no minimums.',b1c:'Shop best sellers',
 b2k:'For him',b2h:'The men\'s <i>edit</i>',b2p:'Fresh, woody and bold: the scents that sell every day.',b2c:'Shop men',
 b3k:'For her',b3h:'The women\'s <i>edit</i>',b3p:'Florals, gourmands and icons, ready for your shelves.',b3c:'Shop women',
-strip:['100% authentic','No minimum order','Ships from Los Angeles','UPS to US & Mexico'],shopBy:'Shop by category',topBrands:'Top brands',allBrandsBtn:'All brands',promoT:'Gift sets for every season',promoC:'Shop gift sets',noRes:'No perfumes found. Try another word, brand or UPC.',resFor:'Results for',sel:'Select'},
+strip:['100% authentic','No minimum order','Ships from Los Angeles','UPS to US & Mexico'],shopBy:'Shop by category',topBrands:'Top brands',allBrandsBtn:'All brands',promoT:'Gift sets for every season',promoC:'Shop gift sets',noRes:'No perfumes found. Try another word, brand or UPC.',resFor:'Results for',myAcct:'My account',aCo:'Company',aNo:'Account no.',aContact:'Contact',aEmail:'Email',aPhone:'Phone',aWa:'WhatsApp sign-in',aTerms:'Payment',aShip:'Ship-to on file',aShipNote:'Orders ship here unless you enter a different address at checkout.',aNoShip:'No ship-to address on file yet. Add it at checkout.',aOrders:'Your orders',aNoOrders:'No orders yet.',aChange:'Need to change your company details or ship-to address? Contact your sales rep and we will update your account.',oNo:'Order',oDate:'Date',oItems:'Items',oStatus:'Status',oTotal:'Total',oPaid:'Paid',stPending:'Received · in review',stConfirmed:'Confirmed',stShipped:'Shipped',stCancel:'Cancelled',stPaid:'Paid',prepaidL:'Prepaid · pay by card',termsL:'Terms',shop:'Start shopping',sel:'Select'},
 es:{cart:'Carrito',yourOrder:'Su pedido',search:'Buscar perfume, marca, UPC o SKU',home:'Inicio',all:'Todos',men:'Hombre',women:'Mujer',unisex:'Unisex',kids:'Niños',best:'Más vendidos',nw:'Novedades',sp:'Ofertas',sets:'Sets de regalo',testers:'Testers',minis:'Minis',brands:'Marcas',fr:'Perfumes',allT:'Todos',allBrands:'Todas las marcas',sortBrand:'Orden: marca',sortLow:'Precio: menor a mayor',sortHigh:'Precio: mayor a menor',sortName:'Nombre A–Z',items:'perfumes',add:'Agregar',added:'En pedido:',retail:'Precio público',more:'Ver más',viewAll:'Ver todo',
 empty:'Su pedido está vacío. Agregue perfumes del catálogo.',subtotal:'Subtotal',shipping:'Envío',total:'Total',name:'Nombre de contacto',phone:'Teléfono / WhatsApp',email:'Correo',notes:'Notas',remove:'Quitar',
 s1:'1 · Enviar a',s2:'2 · Método de envío',s3:'3 · Pago',company:'Empresa / nombre',addr:'Dirección',addr2:'Interior (opcional)',city:'Ciudad',state:'Estado',zip:'C.P.',country:'País',getRates:'Ver precios de envío',ratesLoading:'Consultando precios de UPS…',days:'días hábiles',day:'día hábil',pickup:'Recoger en Los Ángeles',pickupS:'Le avisamos cuando esté listo',ownAcct:'Enviar con mi cuenta UPS / FedEx',ownAcctS:'Escriba su número de cuenta',acctNo:'Número de cuenta',quote:'Carga / paquetería: cotizar',quoteS:'Lo calculamos y se lo enviamos',chooseShip:'Por favor elija un método de envío.',
@@ -203,10 +210,10 @@ loginT:'Verifique su identidad',loginS:'Por su seguridad le enviamos un código 
 b1k:'Colección mayoreo',b1h:'Perfumes de diseñador a precio de <i>mayoreo</i>',b1p:'Más de 1,100 perfumes originales de las marcas que piden sus clientes. Cualquier cantidad, sin mínimos.',b1c:'Ver más vendidos',
 b2k:'Para él',b2h:'Selección para <i>hombre</i>',b2p:'Frescos, amaderados e intensos: los que se venden todos los días.',b2c:'Ver hombre',
 b3k:'Para ella',b3h:'Selección para <i>mujer</i>',b3p:'Florales, gourmand e íconos, listos para su tienda.',b3c:'Ver mujer',
-strip:['100% originales','Sin pedido mínimo','Envío desde Los Ángeles','UPS a EE.UU. y México'],shopBy:'Comprar por categoría',topBrands:'Marcas principales',allBrandsBtn:'Todas las marcas',promoT:'Sets de regalo para cada temporada',promoC:'Ver sets',noRes:'No encontramos perfumes. Pruebe otra palabra, marca o UPC.',resFor:'Resultados para',sel:'Elegir'}};
+strip:['100% originales','Sin pedido mínimo','Envío desde Los Ángeles','UPS a EE.UU. y México'],shopBy:'Comprar por categoría',topBrands:'Marcas principales',allBrandsBtn:'Todas las marcas',promoT:'Sets de regalo para cada temporada',promoC:'Ver sets',noRes:'No encontramos perfumes. Pruebe otra palabra, marca o UPC.',resFor:'Resultados para',myAcct:'Mi cuenta',aCo:'Empresa',aNo:'No. de cuenta',aContact:'Contacto',aEmail:'Correo',aPhone:'Teléfono',aWa:'Acceso por WhatsApp',aTerms:'Pago',aShip:'Dirección de envío registrada',aShipNote:'Los pedidos se envían aquí a menos que escriba otra dirección al pagar.',aNoShip:'Aún no hay dirección de envío. Agréguela al hacer su pedido.',aOrders:'Sus pedidos',aNoOrders:'Aún no hay pedidos.',aChange:'¿Necesita cambiar los datos de su empresa o su dirección? Contacte a su vendedor y actualizamos su cuenta.',oNo:'Pedido',oDate:'Fecha',oItems:'Piezas',oStatus:'Estado',oTotal:'Total',oPaid:'Pagado',stPending:'Recibido · en revisión',stConfirmed:'Confirmado',stShipped:'Enviado',stCancel:'Cancelado',stPaid:'Pagado',prepaidL:'Prepago · pago con tarjeta',termsL:'Crédito',shop:'Ver catálogo',sel:'Elegir'}};
 let lang=(()=>{try{return localStorage.getItem('efl_lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
 const t=k=>L[lang][k]??L.en[k]??k;
-let ITEMS=[],BY={},CUSTOMER='',PREPAID=true,SHIP0={},cart={},shown=60,VIEW='home',RATES=null,slideI=0,slideT=null;
+let ACCT={},ORDERS=[],ITEMS=[],BY={},CUSTOMER='',PREPAID=true,SHIP0={},cart={},shown=60,VIEW='home',RATES=null,slideI=0,slideT=null;
 const F={ty:'all',brand:'',sort:'brand',q:''};
 const CK='efl_cart_'+T.slice(0,12);const SK='efl_ses_'+T.slice(0,12);
 let SES=(()=>{try{return localStorage.getItem(SK)||''}catch(e){return ''}})();
@@ -222,9 +229,9 @@ const size=i=>[i.c,i.oz?(i.oz+' oz'+(i.ml?' / '+i.ml+' ml':'')):''].filter(Boole
 const post=async b=>{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json()};
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('#hdr').offsetHeight+'px');
 
-const MENU=[['home','home'],['men','men'],['women','women'],['unisex','unisex'],['kids','kids'],['best','best'],['nw','nw'],['sp','sp'],['sets','sets'],['testers','testers'],['brands','brands'],['all','all']];
+const MENU=[['home','home'],['men','men'],['women','women'],['unisex','unisex'],['kids','kids'],['best','best'],['nw','nw'],['sp','sp'],['sets','sets'],['testers','testers'],['brands','brands'],['all','all'],['account','myAcct']];
 const POOL={all:i=>true,men:i=>i.g==='Men',women:i=>i.g==='Women',unisex:i=>i.g==='Unisex',kids:isKid,best:i=>i.bs,nw:i=>i.nw,sp:i=>i.sp,sets:i=>i.ty==='sets',testers:i=>i.ty==='testers'};
-const has=k=>!POOL[k]||ITEMS.some(POOL[k]);
+const has=k=>k==='account'||!POOL[k]||ITEMS.some(POOL[k]);
 
 function applyLang(){document.documentElement.lang=lang;$('#tCart').textContent=t('cart');$('#tYourOrder').textContent=t('yourOrder')+(CUSTOMER?' · '+CUSTOMER:'');$('#langBtn').textContent=lang==='en'?'ES':'EN';$('#hq').placeholder=t('search')}
 $('#langBtn').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('efl_lang',lang)}catch(e){};applyLang();if(ITEMS.length){renderMenu();showAcct();render()}renderCart()};
@@ -233,7 +240,7 @@ async function load(){
   applyLang();
   if(!/^[a-f0-9]{48}$/.test(T)){$('#app').innerHTML='<div class="center">'+esc(t('bad'))+'</div>';return}
   try{const r=await fetch(API+'?t='+T+'&s='+encodeURIComponent(SES));const j=await r.json();if(j.need_login){if(j.lang&&!localStorage.getItem('efl_lang')){lang=j.lang;applyLang()}return showLogin(j)}if(!j.ok)throw new Error(j.error);
-    ITEMS=j.items;CUSTOMER=j.customer||'';PREPAID=j.prepaid!==false;SHIP0=j.ship||{};ITEMS.forEach(i=>{i.ty=typeOf(i);BY[i.id]=i});
+    ITEMS=j.items;CUSTOMER=j.customer||'';PREPAID=j.prepaid!==false;SHIP0=j.ship||{};ACCT=j.acct||{};ORDERS=j.orders||[];ITEMS.forEach(i=>{i.ty=typeOf(i);BY[i.id]=i});
     for(const k of Object.keys(cart))if(!BY[k])delete cart[k];save();
     $('#menu').hidden=false;renderMenu();showAcct();
     const h=location.hash.slice(1);
@@ -261,6 +268,18 @@ function showLogin(j){
   $('#vf').onclick=vf;$('#code').addEventListener('input',e=>{if(e.target.value.replace(/\D/g,'').length===6)vf()});
 }
 function showAcct(){if(!CUSTOMER)return;$('#acct').hidden=false;$('#acctN').textContent=CUSTOMER;$('#acctL').textContent=(lang==='es'?'Cuenta':'Account')+' · '+(PREPAID?(lang==='es'?'Prepago':'Prepaid'):(lang==='es'?'Crédito':'Terms'))}
+function renderAccount(){
+  const a=ACCT||{},sh=SHIP0||{},es=lang==='es';
+  const addr=[sh.a1,sh.a2,[sh.city,sh.state,sh.zip].filter(Boolean).join(', '),sh.country].filter(Boolean);
+  const row=(k,v)=>v?`<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`:'';
+  const dt=d=>d?new Date(d).toLocaleDateString(es?'es-MX':'en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+  const stl=o=>{const s=String(o.st||'');if(Number(o.paid)>=Number(o.tot)-0.005&&Number(o.tot)>0)return['ok',t('stPaid')];if(/ship|fulfil|deliver/.test(s))return['ok',t('stShipped')];if(/cancel|void|reject/.test(s))return['',t('stCancel')];if(/pending|draft|review|submit/.test(s))return['',t('stPending')];if(/confirm|approv|invoic/.test(s))return['ok',t('stConfirmed')];return['',t('stPending')]};
+  $('#app').innerHTML=`<div class="wrap"><div class="band"><div><span class="kick">${esc(t('myAcct'))}</span><h1>${esc(a.company||CUSTOMER)}</h1><p>${esc(PREPAID?t('prepaidL'):t('termsL')+(a.terms?' · '+a.terms:''))}</p></div><button class="cta" data-go="home">${esc(t('shop'))}</button></div>
+  <div class="agrid"><div class="acard"><h3>${esc(es?'Datos de la cuenta':'Account details')}</h3><dl class="kv">${row('aCo',a.company)}${row('aNo',a.code)}${row('aContact',a.contact)}${row('aEmail',a.email)}${row('aPhone',a.phone)}${row('aWa',a.wa)}${row('aTerms',PREPAID?t('prepaidL'):t('termsL')+(a.terms?' ('+a.terms+')':''))}</dl></div>
+  <div class="acard"><h3>${esc(t('aShip'))}</h3>${addr.length?`<p style="margin:0 0 8px;font-size:14px;line-height:1.6"><b>${esc(sh.name||'')}</b><br>${addr.map(esc).join('<br>')}</p><p class="small" style="margin:0">${esc(t('aShipNote'))}</p>`:`<p class="small">${esc(t('aNoShip'))}</p>`}</div></div>
+  <div class="acard" style="margin-top:14px"><h3>${esc(t('aOrders'))}</h3>${ORDERS.length?`<div class="otab"><table><thead><tr><th>${esc(t('oNo'))}</th><th>${esc(t('oDate'))}</th><th class="r">${esc(t('oItems'))}</th><th>${esc(t('oStatus'))}</th><th class="r">${esc(t('oTotal'))}</th></tr></thead><tbody>${ORDERS.map(o=>{const [c,l]=stl(o);return `<tr><td><b>${esc(o.no)}</b></td><td>${esc(dt(o.d))}</td><td class="r">${Number(o.u)||0}</td><td><span class="st ${c}">${esc(l)}</span></td><td class="r">${money(o.tot)}</td></tr>`}).join('')}</tbody></table></div>`:`<p class="small">${esc(t('aNoOrders'))}</p>`}</div>
+  <p class="small" style="margin-top:14px">${esc(t('aChange'))}</p><main></main></div>`;
+}
 function renderMenu(){
   $('#mrow').innerHTML=MENU.filter(([k])=>has(k)).map(([k,l])=>`<button class="mi${k==='sp'?' hot':''}" data-go="${k}" aria-current="${VIEW===k}">${esc(t(l))}</button>`).join('');
 }
@@ -275,6 +294,7 @@ function render(){
   clearInterval(slideT);
   if(VIEW==='home')return renderHome();
   if(VIEW==='brands')return renderBrands();
+  if(VIEW==='account')return renderAccount();
   return renderList();
 }
 const pick=(f,n)=>ITEMS.filter(i=>i.i&&f(i)).slice(0,n);
@@ -450,7 +470,7 @@ async function send(){
   const b=$('#send');b.disabled=true;b.textContent=t('sending');err('');
   try{const j=await post({t:T,s:SES,lines:Object.keys(cart).map(k=>({id:+k,qty:cart[k]})),contact,notes:$('#cnotes').value,ship,to});
     if(j.error==='login_required'){SES='';$('#drawer').classList.remove('open');return load()}if(!j.ok)throw new Error(j.error==='link_invalid'?t('bad'):j.error||'Error');
-    cart={};save();RATES=null;SHIPSEL='';
+    ORDERS.unshift({no:j.order_number,d:new Date().toISOString(),st:'pending_approval',tot:j.total,paid:0,u:Object.values(cart).reduce((a,b)=>a+b,0)});cart={};save();RATES=null;SHIPSEL='';
     if(PREPAID&&j.total>0&&(sel.startsWith('ups:')||sel==='pickup')){
       b.textContent=t('opening');
       const p=await post({a:'pay',t:T,s:SES,order_number:j.order_number});
