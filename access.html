@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Wholesale access | Essence for Less</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--ink:#f2ede3;--mute:#b3a88f;--line:#3a3222;--gold:#d3a94e;--lgold:#efcf86;--err:#ff9d8a}
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(90% 60% at 50% 0,#3a2a10 0,#17120a 45%,#0b0a08 100%) no-repeat var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #2a2417;background:#0b0a08}
+.script{font:32px/1 'Great Vibes',cursive;color:var(--lgold)}
+.lang{background:none;border:1px solid var(--line);color:var(--lgold);border-radius:999px;min-height:44px;min-width:52px;font:600 13px Inter,Arial;cursor:pointer}
+main{max-width:480px;margin:0 auto;padding:36px 20px 60px}
+h1{font:500 36px/1.12 'Playfair Display',serif;margin:0 0 12px;text-wrap:balance}h1 i{color:var(--lgold)}
+p{margin:0 0 20px;color:var(--mute)}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+.f{margin:0 0 16px}
+.in{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#15110a;color:var(--ink);font:inherit}
+.in:focus-visible,button:focus-visible{outline:2px solid var(--lgold);outline-offset:2px}
+.via{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0 0 20px}
+.via legend{font-size:14px;font-weight:500;padding:0;margin:0 0 6px}
+.via label{margin:0;position:relative}.via input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.via span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.via input:checked+span{border-color:var(--gold);background:#2b210f;color:var(--lgold)}
+.via input:focus-visible+span{outline:2px solid var(--lgold);outline-offset:2px}
+.go{width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(180deg,#efcf86,#c8983a);color:#1a1306;font:600 16px Inter,Arial;cursor:pointer}
+.go:disabled{opacity:.55;cursor:default}
+.lnk{background:none;border:0;color:var(--lgold);text-decoration:underline;font:inherit;font-size:15px;min-height:44px;cursor:pointer;display:block;margin:10px auto 0}
+.err{color:var(--err);font-size:15px;margin:12px 0 0}.err:empty{display:none}
+#code{text-align:center;font-size:26px;letter-spacing:10px}
+.hp{position:absolute;left:-9999px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><span class="script">Essence for Less</span><button class="lang" id="lang" type="button">ES</button></div>
+<main>
+<section id="s1">
+  <h1 id="h1"></h1><p id="p1"></p>
+  <form id="f1" novalidate>
+    <div class="f"><label for="biz" id="lb"></label><input class="in" id="biz" autocomplete="organization" maxlength="120" required></div>
+    <div class="f"><label for="nm" id="ln"></label><input class="in" id="nm" autocomplete="name" maxlength="120"></div>
+    <div class="f"><label for="ph" id="lp"></label><input class="in" id="ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required></div>
+    <div class="f"><label for="em" id="le"></label><input class="in" id="em" type="email" autocomplete="email" inputmode="email" maxlength="160" required></div>
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset class="via"><legend id="lv"></legend>
+      <label><input type="radio" name="via" value="sms" checked><span id="v1"></span></label>
+      <label><input type="radio" name="via" value="whatsapp"><span>WhatsApp</span></label>
+      <label><input type="radio" name="via" value="email"><span id="v3"></span></label>
+    </fieldset>
+    <button class="go" id="go" type="submit"></button>
+    <div class="err" id="e1" role="alert"></div>
+  </form>
+</section>
+<section id="s2" hidden>
+  <h1 id="h2"></h1><p id="p2"></p>
+  <form id="f2" novalidate>
+    <div class="f"><label for="code" id="lc"></label><input class="in" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <button class="go" id="ok" type="submit"></button>
+    <div class="err" id="e2" role="alert"></div>
+    <button class="lnk" id="back" type="button"></button>
+  </form>
+</section>
+<section id="s3" hidden><h1 id="h3"></h1><p id="p3"></p></section>
+</main>
+<script>
+const API='https://orvurxgjmsxgtbxdzllo.supabase.co/functions/v1/essence-access';
+const $=s=>document.querySelector(s);
+const TX={en:{h1:'Get <i>wholesale access</i>',p1:'For approved wholesale customers. Confirm your details and we open your private perfume showroom.',lb:'Store name',ln:'Your name',lp:'Phone (Mexico: start with 52)',le:'Email',lv:'Send my code by',v1:'Text',v3:'Email',go:'Get verified',h2:'Enter your code',p2:'We sent a 6-digit code to ',lc:'6-digit code',ok:'Open my showroom',back:'Use different details',h3:'Thank you',p3:'We received your request. We could not match these details to an approved wholesale account, so our team will review it and contact you.',wait:'One moment…',wrong_code:'That code is not right. Please try again.',send_failed:'We could not send the code that way. Please choose another option.',opted_out:'This number replied STOP to our texts. Please choose WhatsApp or Email.',error:'Something went wrong. Please try again.'},
+es:{h1:'Obtenga <i>acceso de mayoreo</i>',p1:'Para clientes de mayoreo aprobados. Confirme sus datos y abrimos su showroom privado de perfumes.',lb:'Nombre de la tienda',ln:'Su nombre',lp:'Teléfono (México: empiece con 52)',le:'Correo electrónico',lv:'Enviar mi código por',v1:'Mensaje',v3:'Correo',go:'Verificarme',h2:'Escriba su código',p2:'Enviamos un código de 6 dígitos a ',lc:'Código de 6 dígitos',ok:'Abrir mi showroom',back:'Usar otros datos',h3:'Gracias',p3:'Recibimos su solicitud. No encontramos una cuenta de mayoreo aprobada con estos datos, así que nuestro equipo la revisará y le contactará.',wait:'Un momento…',wrong_code:'El código no es correcto. Intente otra vez.',send_failed:'No pudimos enviar el código así. Elija otra opción.',opted_out:'Este número respondió STOP a nuestros mensajes. Elija WhatsApp o Correo.',error:'Algo salió mal. Intente otra vez.',
+'Enter your store name':'Escriba el nombre de su tienda','Enter a valid phone number':'Escriba un teléfono válido','Enter a valid email':'Escriba un correo válido','Please start again.':'Por favor empiece otra vez.','The code expired. Please request a new one.':'El código venció. Pida uno nuevo.'}};
+let L='en',REQ='',TO='';
+try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('efl_lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+if(L!=='es')L='en';
+const t=k=>TX[L][k]||TX.en[k]||k;
+function paint(){document.documentElement.lang=L;for(const k of ['h1','p1','lb','ln','lp','le','lv','v1','v3','go','h2','lc','ok','back','h3','p3']){const e=$('#'+k);if(k[0]==='h')e.innerHTML=t(k);else e.textContent=t(k)}$('#p2').textContent=t('p2')+TO;$('#lang').textContent=L==='en'?'ES':'EN';$('#lang').setAttribute('aria-label',L==='en'?'Español':'English')}
+const show=n=>{for(const i of [1,2,3])$('#s'+i).hidden=i!==n;scrollTo(0,0)};
+$('#lang').onclick=()=>{L=L==='en'?'es':'en';try{localStorage.setItem('efl_lang',L)}catch(e){}paint()};
+const call=async b=>{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json()};
+$('#f1').onsubmit=async ev=>{ev.preventDefault();$('#e1').textContent='';
+  const phone=$('#ph').value.replace(/\D/g,'');
+  const bad=$('#biz').value.trim().length<2?['#biz','Enter your store name']:phone.length<10?['#ph','Enter a valid phone number']:!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#em').value.trim())?['#em','Enter a valid email']:null;
+  if(bad){$('#e1').textContent=t(bad[1]);$(bad[0]).focus();return}
+  $('#go').disabled=true;$('#go').textContent=t('wait');
+  try{const j=await call({a:'start',business:$('#biz').value,contact:$('#nm').value,phone,email:$('#em').value.trim(),via:$('[name=via]:checked').value,lang:L,website:$('#website').value});
+    if(!j.ok)$('#e1').textContent=t(j.error||'error');
+    else if(!j.matched)show(3);
+    else{REQ=j.req;TO=j.sent_to+'.';paint();$('#code').value='';$('#e2').textContent='';show(2);$('#code').focus()}
+  }catch(e){$('#e1').textContent=t('error')}
+  $('#go').disabled=false;$('#go').textContent=t('go')};
+let busy=false;
+$('#f2').onsubmit=async ev=>{ev.preventDefault();if(busy)return;const code=$('#code').value.replace(/\D/g,'');if(code.length!==6){$('#e2').textContent=t('wrong_code');return}
+  busy=true;$('#ok').disabled=true;$('#e2').textContent='';
+  try{const j=await call({a:'confirm',req:REQ,code});
+    if(j.ok){try{localStorage.setItem('efl_ses_'+j.token.slice(0,12),j.session);localStorage.setItem('efl_lang',L)}catch(e){}location.href='/?t='+j.token;return}
+    $('#e2').textContent=t(j.error||'error');$('#code').select()
+  }catch(e){$('#e2').textContent=t('error')}
+  busy=false;$('#ok').disabled=false};
+$('#code').addEventListener('input',e=>{if(e.target.value.replace(/\D/g,'').length===6)$('#f2').requestSubmit()});
+$('#back').onclick=()=>show(1);
+paint();
+</script>
+</body>
+</html>
